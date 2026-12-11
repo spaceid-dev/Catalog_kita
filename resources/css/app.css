@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../test.html';
+
+@plugin '@tailwindcss/forms';
+
+@theme inline {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.hero-mesh {
+    background-color: #060B28;
+    background-image:
+        radial-gradient(at 50% 0%, rgba(59, 91, 253, 0.42) 0px, transparent 58%),
+        radial-gradient(at 85% 35%, rgba(29, 78, 216, 0.28) 0px, transparent 50%),
+        radial-gradient(at 15% 40%, rgba(30, 58, 138, 0.35) 0px, transparent 50%);
+}
+
+@keyframes marquee-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-right {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.animate-marquee-left {
+    animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+    animation: marquee-right 32s linear infinite;
+}
+
+.marquee-row:hover .animate-marquee-left,
+.marquee-row:hover .animate-marquee-right {
+    animation-play-state: paused;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.gallery-stack-card {
+    top: calc(76px + var(--stack-index, 0) * 10px);
+}
+
+@media (min-width: 768px) {
+    .gallery-stack-card {
+        top: calc(92px + var(--stack-index, 0) * 20px);
+    }
+}
+
+#mobile-menu.is-open .mobile-nav-link {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+#mobile-menu .mobile-nav-link {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mobile-menu .mobile-nav-link {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

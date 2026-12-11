@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-pt-28">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KalaRuang Live — Event Organizer & Stage Production</title>
+    <link rel="stylesheet" href="./public/css/kalaruang.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .hero-mesh {
+            background-color: #060B28;
+            background-image:
+                radial-gradient(at 50% 0%, rgba(59, 91, 253, 0.42) 0px, transparent 58%),
+                radial-gradient(at 85% 35%, rgba(29, 78, 216, 0.28) 0px, transparent 50%),
+                radial-gradient(at 15% 40%, rgba(30, 58, 138, 0.35) 0px, transparent 50%);
+        }
+
+        @keyframes marquee-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes marquee-right {
+            0% {
+                transform: translateX(-50%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-marquee-left {
+            animation: marquee-left 28s linear infinite;
+        }
+
+        .animate-marquee-right {
+            animation: marquee-right 32s linear infinite;
+        }
+
+        .marquee-row:hover .animate-marquee-left,
+        .marquee-row:hover .animate-marquee-right {
+            animation-play-state: paused;
+        }
+
+        /* Lenis Smooth Scroll Base */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        /* Mobile Menu Stagger Links */
+        #mobile-menu.is-open .mobile-nav-link {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        #mobile-menu .mobile-nav-link {
+            opacity: 0;
+            transform: translate3d(0, -6px, 0);
+            transition:
+                opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #mobile-menu .mobile-nav-link {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F6FB] text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- FIXED FLOATING TRANSPARENT PILL NAVBAR -->
+    <header id="main-navbar" class="fixed inset-x-0 top-4 z-50 mx-auto max-w-4xl px-4 transition-all duration-300">
+        <div class="flex items-center justify-between rounded-full border border-white/60 bg-white/75 p-1.5 pl-3 shadow-lg shadow-slate-950/15 backdrop-blur-xl transition-all duration-300">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2 pr-2">
+                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-mono text-xs font-bold text-white shadow-md shadow-blue-600/30">
+                    KR
+                </div>
+                <span class="text-sm font-bold tracking-tight text-slate-900">KalaRuang<span class="text-blue-600">.live</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden items-center gap-1 text-xs font-semibold text-slate-600 md:flex">
+                <a href="#" data-nav="top" class="nav-link rounded-full px-3 py-1.5 text-blue-600 bg-blue-50/80 transition">Beranda</a>
+                <a href="#layanan" data-nav="layanan" class="nav-link rounded-full px-3 py-1.5 hover:bg-slate-900/5 hover:text-slate-900 transition">Layanan</a>
+                <a href="#catalog" data-nav="catalog" class="nav-link rounded-full px-3 py-1.5 hover:bg-slate-900/5 hover:text-slate-900 transition">Catalog</a>
+                <a href="#galeri" data-nav="galeri" class="nav-link rounded-full px-3 py-1.5 hover:bg-slate-900/5 hover:text-slate-900 transition">Galeri</a>
+                <a href="#mitra" data-nav="mitra" class="nav-link rounded-full px-3 py-1.5 hover:bg-slate-900/5 hover:text-slate-900 transition">Mitra</a>
+            </nav>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2">
+                <a href="#konsultasi"
+                    class="hidden sm:inline-flex items-center rounded-full bg-blue-600 px-5 py-2 text-xs font-semibold text-white shadow-md shadow-blue-600/30 hover:bg-blue-500 transition">
+                    Konsultasi Acara
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/5 text-slate-700 hover:bg-slate-900/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 transition md:hidden">
+                    <svg id="menu-icon-open" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                    <svg id="menu-icon-close" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Drawer (Fade-In + Slide Animation) -->
+        <div id="mobile-menu"
+            class="pointer-events-none invisible mt-2 origin-top -translate-y-2 scale-[0.97] rounded-3xl border border-white/60 bg-white/90 p-3 opacity-0 shadow-xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden">
+            <nav class="flex flex-col gap-1 text-sm font-medium text-slate-700">
+                <a href="#" class="mobile-nav-link rounded-2xl px-3.5 py-2.5 hover:bg-blue-50 hover:text-blue-600 transition">Beranda</a>
+                <a href="#layanan" class="mobile-nav-link rounded-2xl px-3.5 py-2.5 hover:bg-blue-50 hover:text-blue-600 transition">Layanan</a>
+                <a href="#catalog" class="mobile-nav-link rounded-2xl px-3.5 py-2.5 hover:bg-blue-50 hover:text-blue-600 transition">Catalog</a>
+                <a href="#galeri" class="mobile-nav-link rounded-2xl px-3.5 py-2.5 hover:bg-blue-50 hover:text-blue-600 transition">Galeri</a>
+                <a href="#mitra" class="mobile-nav-link rounded-2xl px-3.5 py-2.5 hover:bg-blue-50 hover:text-blue-600 transition">Mitra</a>
+                <a href="#konsultasi" class="mobile-nav-link mt-1 inline-flex items-center justify-center rounded-full bg-blue-600 px-4 py-2.5 text-center text-xs font-semibold text-white hover:bg-blue-500 transition">Konsultasi Acara</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO DARK SECTION -->
+    <div class="hero-mesh relative overflow-hidden pt-28 pb-56 text-white sm:pt-32 sm:pb-64">
+        <!-- Subtle Vertical Grid Lines -->
+        <div
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_100%]">
+        </div>
+
+        <!-- Hero Headline Centered -->
+        <div class="relative z-10 mx-auto mt-6 max-w-4xl px-4 text-center sm:mt-8 sm:px-6">
+            <div
+                class="hero-item inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-blue-200 backdrop-blur-md">
+                <span class="h-2 w-2 rounded-full bg-blue-400"></span>
+                Rancang & Eksekusi Acara Tanpa Drama Teknis
+            </div>
+
+            <h1 class="hero-item mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.12]">
+                Hemat Waktu & Anggaran <br class="hidden sm:inline" />
+                di Setiap Produksi Acara
+            </h1>
+
+            <p class="hero-item mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Mulai dari konferensi korporat, peluncuran produk, hingga festival musik. Kami mengelola vendor
+                terkurasi, tata panggung presisi, dan rundown hari-H dalam satu kendali penuh.
+            </p>
+
+            <div class="hero-item mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#konsultasi"
+                    class="group inline-flex items-center gap-3 rounded-full bg-blue-600 py-2 pl-6 pr-2 text-sm font-semibold text-white shadow-xl shadow-blue-600/30 hover:bg-blue-500 transition">
+                    <span>Booking Jadwal Acara</span>
+                    <span
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-blue-700 transition-transform group-hover:translate-x-0.5">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING BENTO DASHBOARD SHOWCASE (Overlapping Dark & Light Section) -->
+    <section class="relative z-20 mx-auto -mt-44 max-w-6xl px-4 sm:-mt-52 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-end gap-5 lg:grid-cols-12">
+
+            <!-- Left Card: Event Budget & Vendor Savings -->
+            <div class="lg:col-span-3">
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-slate-900/5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Efisiensi Anggaran Vendor</span>
+                        <span
+                            class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-blue-700">TERVERIFIKASI</span>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-mono text-2xl font-bold tabular-nums text-slate-900">Rp 42,5 Jt</span>
+                        <span
+                            class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">-18%
+                            RAB</span>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-500">Rata-rata penghematan klien lewat jaringan vendor produksi
+                        kami.</p>
+
+                    <div
+                        class="mt-4 flex items-center justify-between rounded-2xl bg-slate-50 p-3 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-900">Izin & Venue Aman</p>
+                                <p class="text-[11px] text-slate-500">100% beres H-7 acara</p>
+                            </div>
+                        </div>
+                        <span class="text-slate-400">→</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Main Card: Live Event Control & Venue Preview -->
+            <div class="lg:col-span-6">
+                <div class="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xl shadow-slate-900/10">
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+                            Live Production Monitor
+                        </span>
+                        <span class="font-mono text-xs text-slate-400">ID #KR-2026</span>
+                    </div>
+
+                    <h2 class="mt-4 text-center text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                        140+ Vendor & Venue <br />Terkurasi Real-Time
+                    </h2>
+
+                    <div class="mt-4 flex items-center justify-center gap-4">
+                        <div
+                            class="flex h-14 w-14 items-center justify-center rounded-full border-4 border-blue-600 bg-blue-50 font-mono text-sm font-bold tabular-nums text-blue-700">
+                            99%
+                        </div>
+                        <p class="max-w-xs text-xs leading-relaxed text-slate-600">
+                            Tingkat ketepatan waktu <span class="font-semibold text-slate-900">rundown & cue
+                                panggung</span> pada seluruh acara korporat maupun publik selama 2025–2026.
+                        </p>
+                    </div>
+
+                    <!-- Event Stage Image Card -->
+                    <div class="relative mt-5 overflow-hidden rounded-2xl bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80"
+                            alt="Panggung Utama Konferensi" class="h-52 w-full object-cover opacity-90 sm:h-60" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent">
+                        </div>
+                        <div
+                            class="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/15 bg-white/95 px-3.5 py-2.5 backdrop-blur-md">
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex -space-x-2">
+                                    <span
+                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white ring-2 ring-white">SD</span>
+                                    <span
+                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-800 text-[10px] font-bold text-white ring-2 ring-white">SM</span>
+                                    <span
+                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white ring-2 ring-white">AV</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">98% Klien Repeat Order</p>
+                                    <p class="text-[11px] text-slate-500">Show Director, Stage & AV Crew siap siaga</p>
+                                </div>
+                            </div>
+                            <span
+                                class="hidden rounded-lg bg-blue-50 px-2.5 py-1 font-mono text-xs font-semibold text-blue-700 sm:inline-block">2.400
+                                Pax</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card: Dark Glass Schedule & Slot Card -->
+            <div class="lg:col-span-3">
+                <div
+                    class="rounded-3xl border border-blue-400/20 bg-gradient-to-b from-[#13235C] to-[#0A1338] p-5 text-white shadow-xl shadow-blue-950/20">
+                    <div class="flex items-center gap-2 text-xs font-medium text-blue-200">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                        Slot Produksi Tersedia
+                    </div>
+                    <p class="mt-3 text-[11px] uppercase tracking-wider text-blue-300/80">Estimasi Paket Full Production
+                    </p>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="font-mono text-xl font-bold tabular-nums text-white">JKT → BDG / BALI</span>
+                    </div>
+                    <p class="mt-1 font-mono text-2xl font-extrabold tabular-nums text-blue-300">Mulai Rp 35 Jt</p>
+                    <p class="mt-2 text-xs leading-relaxed text-blue-100/80">
+                        Sudah termasuk konsep 3D stage, sound system, lighting, dan kru lapangan.
+                    </p>
+
+                    <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                        <span class="text-xs font-medium text-blue-200">Cek Tanggal Kosong</span>
+                        <a href="#konsultasi"
+                            class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 hover:bg-blue-50 transition">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LAYANAN SECTION -->
+    <section id="layanan" class="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-6 sm:pt-24 sm:pb-20 lg:px-8">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase">01 / Layanan Produksi</p>
+                <h2 class="mt-2.5 max-w-xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    Layanan Event Lengkap, Eksekusi Tanpa Ribet
+                </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-slate-600">
+                Dari perencanaan konsep kreatif, perizinan venue, hingga manajemen panggung hari-H dengan standar produksi profesional.
+            </p>
+        </div>
+
+        <!-- 4x2 Grid Cards -->
+        <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+            <!-- Card 1: Active Highlighted Card (Seperti Kartu Biru Solid di Referensi) -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#1E3A8A] to-[#0F172A] p-6 text-white shadow-xl shadow-blue-950/15 transition-transform duration-200 hover:-translate-y-1">
+                <div>
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-white">Konferensi & Seminar Korporat</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-blue-100/80">
+                        Manajemen panggung utama, registrasi QR cepat, tata suara jernih, dan protokol tamu VIP.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:gap-2.5 transition-all">
+                    <span>Konsultasi Paket</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Product Launch & Brand Activation</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Instalasi booth interaktif, unveiling produk dramatis, dan koordinasi media nasional.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Gala Dinner & Malam Penghargaan</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Tata cahaya orkestra, kurasi pengisi acara, dan sistem cue piala penghargaan presisi.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Konser Musik & Festival Publik</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Produksi rig panggung besar, FOH audio, ticketing gate, dan pengamanan keramaian.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 5 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Company Outing & Gathering</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Perjalanan tim luar kota, akomodasi hotel, games outbound, hingga hiburan malam.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 6 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Hybrid Event & Live Broadcast</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Multi-cam switcher broadcast, LED wall backdrop, dan integrasi peserta daring interaktif.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 7 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Pameran & Desain Booth Custom</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Desain 3D booth pameran, konstruksi kayu/rigging presisi, serta manajemen SPG/usher.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Card 8 -->
+            <div
+                class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+                <div>
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-5 text-base font-bold text-slate-900">Perizinan & Show Management</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                        Pengurusan izin keramaian, asuransi acara, dan penyediaan kru Show Director hari-H.
+                    </p>
+                </div>
+                <a href="#konsultasi"
+                    class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                    <span>Detail Layanan</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog" class="border-y border-slate-200/70 bg-white/80 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                    <p class="font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase">02 / Catalog</p>
+                    <h2 class="mt-2.5 max-w-xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                        Paket Produksi & Sewa Perangkat
+                    </h2>
+                    <p class="mt-2.5 max-w-lg text-sm leading-relaxed text-slate-600">
+                        Estimasi harga transparan untuk kebutuhan acara skala intim hingga festival ribuan peserta.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-1.5" id="catalog-filters">
+                    <button type="button" data-filter="all"
+                        class="catalog-tab rounded-full bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition">
+                        Semua
+                    </button>
+                    <button type="button" data-filter="paket"
+                        class="catalog-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-600 transition">
+                        Paket Event
+                    </button>
+                    <button type="button" data-filter="av"
+                        class="catalog-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-600 transition">
+                        Audio & Lighting
+                    </button>
+                    <button type="button" data-filter="stage"
+                        class="catalog-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-600 transition">
+                        Stage & LED
+                    </button>
+                    <button type="button" data-filter="booth"
+                        class="catalog-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-600 transition">
+                        Booth & Pameran
+                    </button>
+                </div>
+            </div>
+
+            <!-- Catalog Grid -->
+            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="catalog-grid">
+
+                <!-- Item 1 -->
+                <article data-category="paket"
+                    class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80"
+                            alt="Paket Corporate Summit 500 Pax"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-medium">
+                                <span class="text-blue-600">Paket Event</span>
+                                <span class="font-mono text-slate-400">CAT-01</span>
+                            </div>
+                            <h3 class="mt-2 text-lg font-bold text-slate-900">Corporate Summit & Townhall</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                                Panggung 8x4m, LED P2.6, sound line-array, registrasi QR, dan tim Show Director penuh.
+                            </p>
+                            <p class="mt-3 font-mono text-[11px] text-slate-500">200–500 Pax · Full Crew</p>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div>
+                                <p class="text-[11px] text-slate-400">Mulai dari</p>
+                                <p class="font-mono text-base font-bold tabular-nums text-slate-900">Rp 45.000.000</p>
+                            </div>
+                            <a href="#konsultasi" data-package="Corporate Summit & Townhall (CAT-01)"
+                                class="select-package inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition">
+                                Pesan →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article data-category="stage"
+                    class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80"
+                            alt="LED Videotron P2.6 Indoor"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-medium">
+                                <span class="text-blue-600">Stage & LED</span>
+                                <span class="font-mono text-slate-400">CAT-02</span>
+                            </div>
+                            <h3 class="mt-2 text-lg font-bold text-slate-900">LED Videotron P2.6 Indoor/Outdoor</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                                Layar LED high-refresh rate bebas flicker untuk kamera broadcast, lengkap dengan processor Novastar.
+                            </p>
+                            <p class="mt-3 font-mono text-[11px] text-slate-500">Min. 12m² · Rigging & Operator</p>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div>
+                                <p class="text-[11px] text-slate-400">Mulai dari</p>
+                                <p class="font-mono text-base font-bold tabular-nums text-slate-900">Rp 850.000 <span class="text-xs font-normal text-slate-500">/m²</span></p>
+                            </div>
+                            <a href="#konsultasi" data-package="LED Videotron P2.6 (CAT-02)"
+                                class="select-package inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition">
+                                Pesan →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article data-category="av"
+                    class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80"
+                            alt="Line Array Sound & Moving Beam Lighting"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-medium">
+                                <span class="text-blue-600">Audio & Lighting</span>
+                                <span class="font-mono text-slate-400">CAT-03</span>
+                            </div>
+                            <h3 class="mt-2 text-lg font-bold text-slate-900">Pro Audio 20.000W & Beam Lighting</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                                Sistem audio line-array jernih untuk konser & gala dinner, dipadukan 16 unit moving head beam dan DMX.
+                            </p>
+                            <p class="mt-3 font-mono text-[11px] text-slate-500">FOH Engineer · Mic Wireless</p>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div>
+                                <p class="text-[11px] text-slate-400">Mulai dari</p>
+                                <p class="font-mono text-base font-bold tabular-nums text-slate-900">Rp 22.500.000</p>
+                            </div>
+                            <a href="#konsultasi" data-package="Pro Audio 20.000W & Beam Lighting (CAT-03)"
+                                class="select-package inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition">
+                                Pesan →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 4 -->
+                <article data-category="booth"
+                    class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80"
+                            alt="Custom Exhibition Booth 3D"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-medium">
+                                <span class="text-blue-600">Booth & Pameran</span>
+                                <span class="font-mono text-slate-400">CAT-04</span>
+                            </div>
+                            <h3 class="mt-2 text-lg font-bold text-slate-900">Custom Exhibition Booth (3x3m – 6x6m)</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                                Desain 3D booth pameran eksklusif berbahan multipleks duco, LED strip accent, TV display, dan meja resepsionis.
+                            </p>
+                            <p class="mt-3 font-mono text-[11px] text-slate-500">Free 3D Render · Bongkar Pasang</p>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div>
+                                <p class="text-[11px] text-slate-400">Mulai dari</p>
+                                <p class="font-mono text-base font-bold tabular-nums text-slate-900">Rp 18.000.000</p>
+                            </div>
+                            <a href="#konsultasi" data-package="Custom Exhibition Booth (CAT-04)"
+                                class="select-package inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition">
+                                Pesan →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 5 -->
+                <article data-category="paket"
+                    class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80"
+                            alt="Gala Dinner & Awarding Night"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-medium">
+                                <span class="text-blue-600">Paket Event</span>
+                                <span class="font-mono text-slate-400">CAT-05</span>
+                            </div>
+                            <h3 class="mt-2 text-lg font-bold text-slate-900">Gala Dinner & Awarding Night</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                                Tata panggung elegan, ambient lighting ballroom, MC profesional, live band, dan dokumentasi cinematic.
+                            </p>
+                            <p class="mt-3 font-mono text-[11px] text-slate-500">Cue Trofi VIP · Same-Day Edit</p>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div>
+                                <p class="text-[11px] text-slate-400">Mulai dari</p>
+                                <p class="font-mono text-base font-bold tabular-nums text-slate-900">Rp 35.000.000</p>
+                            </div>
+                            <a href="#konsultasi" data-package="Gala Dinner & Awarding Night (CAT-05)"
+                                class="select-package inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition">
+                                Pesan →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 6 -->
+                <article data-category="av"
+                    class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80"
+                            alt="Live Streaming Multi-Cam Broadcast"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-medium">
+                                <span class="text-blue-600">Audio & Lighting</span>
+                                <span class="font-mono text-slate-400">CAT-06</span>
+                            </div>
+                            <h3 class="mt-2 text-lg font-bold text-slate-900">Hybrid Broadcast 3-Camera Setup</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+                                Siaran langsung Full HD ke YouTube/Zoom dengan 3 kamera Sony FX, ATEM switcher, dan grafis lower-third.
+                            </p>
+                            <p class="mt-3 font-mono text-[11px] text-slate-500">3 Kameramen · Bonding Internet</p>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div>
+                                <p class="text-[11px] text-slate-400">Mulai dari</p>
+                                <p class="font-mono text-base font-bold tabular-nums text-slate-900">Rp 14.500.000</p>
+                            </div>
+                            <a href="#konsultasi" data-package="Hybrid Broadcast 3-Camera Setup (CAT-06)"
+                                class="select-package inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition">
+                                Pesan →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI SECTION -->
+    <section id="galeri" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase">03 / Galeri Produksi</p>
+                <h2 class="mt-2.5 max-w-xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    Dokumentasi Panggung & Momen Terbaik
+                </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-slate-600">
+                Klik foto untuk melihat detail produksi, kapasitas audiens, dan kota pelaksanaan acara.
+            </p>
+        </div>
+
+        <!-- Bento / Asymmetric Gallery Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            <!-- Large Featured Photo -->
+            <button type="button"
+                onclick="openGalleryModal(this)"
+                data-src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1400&q=85"
+                data-title="TechForward Annual Summit 2026"
+                data-meta="ICE BSD Tangerang • 2.200 Peserta • Main Stage & LED Curved 18m"
+                class="group relative h-72 overflow-hidden rounded-2xl bg-slate-900 text-left sm:col-span-2 lg:col-span-7 lg:h-96">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80"
+                    alt="TechForward Annual Summit 2026"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060B28]/85 via-[#060B28]/15 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                    <div>
+                        <p class="font-mono text-[11px] font-medium tracking-wider text-blue-300 uppercase">Konferensi Korporat</p>
+                        <h3 class="mt-1 text-lg font-bold text-white sm:text-xl">TechForward Annual Summit 2026</h3>
+                        <p class="mt-0.5 text-xs text-slate-300">ICE BSD Tangerang · 2.200 Peserta</p>
+                    </div>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition group-hover:bg-blue-600 group-hover:opacity-100">↗</span>
+                </div>
+            </button>
+
+            <!-- Top Right Photo -->
+            <button type="button"
+                onclick="openGalleryModal(this)"
+                data-src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1400&q=85"
+                data-title="Senja Bermusik Festival"
+                data-meta="Lapangan Sabuga Bandung • 5.000 Penonton • Rigging Stage 16x12m & FOH Audio"
+                class="group relative h-72 overflow-hidden rounded-2xl bg-slate-900 text-left lg:col-span-5 lg:h-96">
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1000&q=80"
+                    alt="Senja Bermusik Festival"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060B28]/85 via-[#060B28]/15 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                    <div>
+                        <p class="font-mono text-[11px] font-medium tracking-wider text-blue-300 uppercase">Festival Musik</p>
+                        <h3 class="mt-1 text-lg font-bold text-white">Senja Bermusik Festival</h3>
+                        <p class="mt-0.5 text-xs text-slate-300">Bandung · 5.000 Penonton</p>
+                    </div>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition group-hover:bg-blue-600 group-hover:opacity-100">↗</span>
+                </div>
+            </button>
+
+            <!-- Bottom Row 3 Photos -->
+            <button type="button"
+                onclick="openGalleryModal(this)"
+                data-src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1400&q=85"
+                data-title="NexaPay Product Launch"
+                data-meta="Grand Ballroom Kempinski Jakarta • 450 Tamu VIP • Unveiling Stage & Media Wall"
+                class="group relative h-64 overflow-hidden rounded-2xl bg-slate-900 text-left lg:col-span-4">
+                <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80"
+                    alt="NexaPay Product Launch"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060B28]/85 via-[#060B28]/15 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <div>
+                        <p class="font-mono text-[10px] font-medium tracking-wider text-blue-300 uppercase">Product Launch</p>
+                        <h3 class="mt-1 text-base font-bold text-white">NexaPay Product Launch</h3>
+                        <p class="text-xs text-slate-300">Jakarta · 450 Tamu VIP</p>
+                    </div>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs text-white opacity-0 backdrop-blur-md transition group-hover:bg-blue-600 group-hover:opacity-100">↗</span>
+                </div>
+            </button>
+
+            <button type="button"
+                onclick="openGalleryModal(this)"
+                data-src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=1400&q=85"
+                data-title="IndoBuild Expo Custom Pavilion"
+                data-meta="JCC Senayan Jakarta • Booth 6x6m 2-Lantai • Interaktif Touch Screen"
+                class="group relative h-64 overflow-hidden rounded-2xl bg-slate-900 text-left lg:col-span-4">
+                <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=900&q=80"
+                    alt="IndoBuild Expo Custom Pavilion"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060B28]/85 via-[#060B28]/15 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <div>
+                        <p class="font-mono text-[10px] font-medium tracking-wider text-blue-300 uppercase">Pameran & Booth</p>
+                        <h3 class="mt-1 text-base font-bold text-white">IndoBuild Custom Pavilion</h3>
+                        <p class="text-xs text-slate-300">JCC Senayan · Booth 6x6m</p>
+                    </div>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs text-white opacity-0 backdrop-blur-md transition group-hover:bg-blue-600 group-hover:opacity-100">↗</span>
+                </div>
+            </button>
+
+            <button type="button"
+                onclick="openGalleryModal(this)"
+                data-src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85"
+                data-title="Nusantara Bankers Gala Award"
+                data-meta="The Ritz-Carlton Bali • 600 Undangan • Orchestral Lighting & Live Broadcast"
+                class="group relative h-64 overflow-hidden rounded-2xl bg-slate-900 text-left sm:col-span-2 lg:col-span-4">
+                <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80"
+                    alt="Nusantara Bankers Gala Award"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060B28]/85 via-[#060B28]/15 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <div>
+                        <p class="font-mono text-[10px] font-medium tracking-wider text-blue-300 uppercase">Gala Awarding</p>
+                        <h3 class="mt-1 text-base font-bold text-white">Nusantara Bankers Gala</h3>
+                        <p class="text-xs text-slate-300">Bali · 600 Undangan</p>
+                    </div>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs text-white opacity-0 backdrop-blur-md transition group-hover:bg-blue-600 group-hover:opacity-100">↗</span>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- MITRA SECTION (Minimal Logo Marquee Kiri & Kanan) -->
+    <section id="mitra" class="overflow-hidden border-t border-slate-200/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+            <p class="font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase">04 / Mitra & Klien</p>
+            <h2 class="mx-auto mt-2.5 max-w-2xl text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                Dipercaya Perusahaan, Instansi & Jaringan Vendor Nasional
+            </h2>
+            <p class="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-slate-600">
+                Kami berkolaborasi dengan lebih dari 140 vendor tersertifikasi dan dipercaya oleh puluhan brand terkemuka di Indonesia.
+            </p>
+        </div>
+
+        <!-- Full-Width Marquee with Subtle Canvas Edge Fade -->
+        <div class="relative mx-auto mt-10 max-w-6xl space-y-6">
+            <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#F4F6FB] to-transparent sm:w-28"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#F4F6FB] to-transparent sm:w-28"></div>
+
+            <!-- Row 1: Bergerak ke Kiri -->
+            <div class="marquee-row flex overflow-hidden">
+                <div class="animate-marquee-left flex shrink-0 items-center gap-10 pr-10 text-slate-400">
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l-10-5v11l10 5 10-5V6l-10 5z"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-tight">NexaPay</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-wide uppercase">GarudaTech</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".4"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+                        <span class="font-mono text-base font-bold tracking-wider uppercase">Bank Mandala</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-tight">Nusantara Air</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        <span class="font-mono text-base font-semibold tracking-widest uppercase">ArenaPro AV</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 20 2 20"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-tight">TelkomDigital</span>
+                    </div>
+                </div>
+                <div class="animate-marquee-left flex shrink-0 items-center gap-10 pr-10 text-slate-400" aria-hidden="true">
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l-10-5v11l10 5 10-5V6l-10 5z"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-tight">NexaPay</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-wide uppercase">GarudaTech</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".4"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+                        <span class="font-mono text-base font-bold tracking-wider uppercase">Bank Mandala</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-tight">Nusantara Air</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        <span class="font-mono text-base font-semibold tracking-widest uppercase">ArenaPro AV</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 20 2 20"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-tight">TelkomDigital</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Bergerak ke Kanan -->
+            <div class="marquee-row flex overflow-hidden">
+                <div class="animate-marquee-right flex shrink-0 items-center gap-10 pr-10 text-slate-400">
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
+                        <span class="font-mono text-base font-bold tracking-wider uppercase">ICE BSD</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-tight">SonicRigging</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.9-3.5 6.1V18a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-2.9A7 7 0 0 1 12 2z"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-tight">LuminaStage</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                        <span class="font-mono text-base font-bold tracking-widest uppercase">JavaExpo</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-tight">BintangBroadcast</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-wide uppercase">AstraMobility</span>
+                    </div>
+                </div>
+                <div class="animate-marquee-right flex shrink-0 items-center gap-10 pr-10 text-slate-400" aria-hidden="true">
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
+                        <span class="font-mono text-base font-bold tracking-wider uppercase">ICE BSD</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-tight">SonicRigging</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.9-3.5 6.1V18a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-2.9A7 7 0 0 1 12 2z"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-tight">LuminaStage</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                        <span class="font-mono text-base font-bold tracking-widest uppercase">JavaExpo</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <span class="font-sans text-lg font-bold tracking-tight">BintangBroadcast</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
+                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+                        <span class="font-sans text-lg font-extrabold tracking-wide uppercase">AstraMobility</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & FORM BRIEF SECTION -->
+    <section id="konsultasi" class="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
+        <div
+            class="overflow-hidden rounded-3xl bg-[#060B28] p-8 text-white shadow-2xl sm:p-12 lg:grid lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-5">
+                <p class="font-mono text-xs font-semibold tracking-widest text-blue-400 uppercase">05 / Mulai Diskusi Brief</p>
+                <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    Dapatkan Draf Konsep & RAB dalam 24 Jam
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    Isi detail singkat rencana acara Anda. Tim produser kami akan menyiapkan rincian kebutuhan teknis
+                    dan opsi venue terbaik.
+                </p>
+                <div class="mt-8 space-y-3 border-t border-white/10 pt-6 text-xs text-slate-300">
+                    <p>✓ Konsultasi awal & survei lokasi gratis</p>
+                    <p>✓ Rincian anggaran transparan tanpa biaya tersembunyi</p>
+                    <p>✓ Jaringan vendor di Jabodetabek, Bandung, Surabaya & Bali</p>
+                </div>
+            </div>
+
+            <form id="brief-form" class="mt-8 space-y-4 lg:col-span-7 lg:mt-0">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <input type="text" placeholder="Nama Anda / Perusahaan"
+                        class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
+                        required />
+                    <input type="tel" placeholder="Nomor WhatsApp (08xx)"
+                        class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
+                        required />
+                </div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <select
+                        class="w-full rounded-xl border border-white/15 bg-[#0F1842] px-4 py-3 text-sm text-white focus:border-blue-400 focus:ring-2 focus:ring-blue-500/30 focus:outline-none">
+                        <option>Konferensi / Seminar</option>
+                        <option>Product Launch / Pameran</option>
+                        <option>Gala Dinner / Awarding</option>
+                        <option>Konser / Festival Musik</option>
+                        <option>Company Outing</option>
+                    </select>
+                    <input type="number" placeholder="Estimasi Jumlah Peserta (mis. 300)"
+                        class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 font-mono text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/30 focus:outline-none" />
+                </div>
+                <textarea id="brief-notes" rows="3" placeholder="Ceritakan tanggal rencana, kota pelaksanaan, atau kebutuhan khusus..."
+                    class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"></textarea>
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <button type="submit"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition sm:w-auto">
+                        Kirim Brief & Minta Estimasi RAB →
+                    </button>
+                    <p id="brief-success" class="hidden text-xs font-medium text-emerald-300">
+                        ✓ Brief terkirim! Tim produser kami akan menghubungi Anda maksimal 1x24 jam.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200/80 bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-mono text-xs font-semibold text-white">
+                    KR
+                </div>
+                <span class="text-sm font-bold text-slate-900">KalaRuang<span class="text-blue-600">.live</span></span>
+                <span class="hidden text-xs text-slate-400 sm:inline">• Event Organizer & Stage Production</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-500">
+                <a href="#layanan" class="hover:text-blue-600 transition">Layanan</a>
+                <a href="#catalog" class="hover:text-blue-600 transition">Catalog</a>
+                <a href="#galeri" class="hover:text-blue-600 transition">Galeri</a>
+                <a href="#mitra" class="hover:text-blue-600 transition">Mitra</a>
+                <a href="#konsultasi" class="hover:text-blue-600 transition">Konsultasi</a>
+            </div>
+
+            <p class="text-xs text-slate-400">© 2026 KalaRuang.live. Seluruh hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- GALLERY LIGHTBOX MODAL (Fade & Zoom Enter/Exit) -->
+    <div id="gallery-modal"
+        class="pointer-events-none invisible fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 opacity-0 backdrop-blur-sm transition-[opacity,visibility] duration-300 ease-out"
+        onclick="if(event.target === this) closeGalleryModal()">
+        <div id="gallery-modal-box"
+            class="relative w-full max-w-3xl translate-y-4 scale-95 overflow-hidden rounded-3xl border border-white/10 bg-[#060B28] text-white opacity-0 shadow-2xl transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <button type="button" onclick="closeGalleryModal()" aria-label="Tutup galeri"
+                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/80 text-white hover:bg-blue-600 transition">
+                ✕
+            </button>
+            <img id="gallery-modal-img" src="" alt="" class="max-h-[70vh] w-full object-cover" />
+            <div class="p-6">
+                <h3 id="gallery-modal-title" class="text-lg font-bold text-white"></h3>
+                <p id="gallery-modal-meta" class="mt-1 text-xs text-slate-300"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./public/js/gsap.min.js"></script>
+    <script src="./public/js/ScrollTrigger.min.js"></script>
+    <script src="./public/js/lenis.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Lenis Smooth Scroll + GSAP Ticker Sync
+        const lenis = new Lenis({
+            lerp: 0.085,
+            smoothWheel: true,
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // Smooth Anchor Scroll via Lenis
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+                const href = anchor.getAttribute('href');
+                if (!href) return;
+                if (href === '#') {
+                    e.preventDefault();
+                    lenis.scrollTo(0);
+                    return;
+                }
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    lenis.scrollTo(target, { offset: -100 });
+                }
+            });
+        });
+
+        // 2. Active Section Highlight on Scroll
+        const navLinks = document.querySelectorAll('.nav-link');
+        const trackedSections = ['layanan', 'catalog', 'galeri', 'mitra']
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+
+        function updateActiveNav() {
+            let current = 'top';
+            const scrollPos = window.scrollY + 180;
+
+            trackedSections.forEach((sec) => {
+                if (scrollPos >= sec.offsetTop) {
+                    current = sec.id;
+                }
+            });
+
+            navLinks.forEach((link) => {
+                const isActive = link.getAttribute('data-nav') === current;
+                link.classList.toggle('text-blue-600', isActive);
+                link.classList.toggle('bg-blue-50/80', isActive);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        // 3. Mobile Menu Toggle (Silky Fade-In + Staggered Links)
+        const navbar = document.getElementById('main-navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('#mobile-menu .mobile-nav-link');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        let isMenuOpen = false;
+
+        function setMobileMenu(open) {
+            isMenuOpen = open;
+            if (!mobileMenu || !mobileMenuBtn) return;
+
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenu.classList.toggle('pointer-events-none', !open);
+            mobileMenu.classList.toggle('invisible', !open);
+            mobileMenu.classList.toggle('opacity-0', !open);
+            mobileMenu.classList.toggle('-translate-y-2', !open);
+            mobileMenu.classList.toggle('scale-[0.97]', !open);
+
+            mobileMenu.classList.toggle('pointer-events-auto', open);
+            mobileMenu.classList.toggle('visible', open);
+            mobileMenu.classList.toggle('opacity-100', open);
+            mobileMenu.classList.toggle('translate-y-0', open);
+            mobileMenu.classList.toggle('scale-100', open);
+            mobileMenu.classList.toggle('is-open', open);
+
+            mobileLinks.forEach((link, i) => {
+                link.style.transitionDelay = open ? `${40 + i * 35}ms` : '0ms';
+            });
+
+            if (iconOpen && iconClose) {
+                iconOpen.classList.toggle('hidden', open);
+                iconClose.classList.toggle('hidden', !open);
+            }
+        }
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMobileMenu(!isMenuOpen);
+            });
+            mobileLinks.forEach((link) => {
+                link.addEventListener('click', () => setMobileMenu(false));
+            });
+            document.addEventListener('click', (e) => {
+                if (isMenuOpen && navbar && !navbar.contains(e.target)) {
+                    setMobileMenu(false);
+                }
+            });
+        }
+
+        // 4. Pre-fill selected catalog package into Brief Form
+        const briefNotes = document.getElementById('brief-notes');
+        document.querySelectorAll('.select-package').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const pkg = btn.getAttribute('data-package');
+                if (briefNotes && pkg) {
+                    briefNotes.value = `Tertarik dengan paket: ${pkg}. Mohon kirimkan estimasi RAB & ketersediaan tanggal.`;
+                    briefNotes.focus();
+                }
+            });
+        });
+
+        // 5. Brief Form Submit Feedback
+        const briefForm = document.getElementById('brief-form');
+        const briefSuccess = document.getElementById('brief-success');
+        if (briefForm && briefSuccess) {
+            briefForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                briefSuccess.classList.remove('hidden');
+                briefForm.reset();
+            });
+        }
+
+        // 6. Filter Catalog (GSAP Smooth Stagger)
+        const filterButtons = document.querySelectorAll('.catalog-tab');
+        const catalogItems = document.querySelectorAll('.catalog-item');
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach((b) => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                    b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+                });
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+                btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+
+                const matched = [];
+                catalogItems.forEach((item) => {
+                    const match = filter === 'all' || item.getAttribute('data-category') === filter;
+                    item.classList.toggle('hidden', !match);
+                    if (match) matched.push(item);
+                });
+
+                gsap.fromTo(
+                    matched,
+                    { opacity: 0, y: 18, scale: 0.98 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.5,
+                        stagger: 0.06,
+                        ease: 'power3.out',
+                        clearProps: 'transform'
+                    }
+                );
+                ScrollTrigger.refresh();
+            });
+        });
+
+        // 7. Gallery Lightbox (Smooth Fade & Zoom Enter/Exit)
+        const modal = document.getElementById('gallery-modal');
+        const modalBox = document.getElementById('gallery-modal-box');
+        const modalImg = document.getElementById('gallery-modal-img');
+        const modalTitle = document.getElementById('gallery-modal-title');
+        const modalMeta = document.getElementById('gallery-modal-meta');
+
+        function openGalleryModal(el) {
+            modalImg.src = el.getAttribute('data-src');
+            modalImg.alt = el.getAttribute('data-title');
+            modalTitle.textContent = el.getAttribute('data-title');
+            modalMeta.textContent = el.getAttribute('data-meta');
+
+            modal.classList.remove('pointer-events-none', 'invisible', 'opacity-0');
+            modal.classList.add('pointer-events-auto', 'visible', 'opacity-100');
+
+            if (modalBox) {
+                modalBox.classList.remove('translate-y-4', 'scale-95', 'opacity-0');
+                modalBox.classList.add('translate-y-0', 'scale-100', 'opacity-100');
+            }
+            lenis.stop();
+        }
+
+        function closeGalleryModal() {
+            modal.classList.add('pointer-events-none', 'invisible', 'opacity-0');
+            modal.classList.remove('pointer-events-auto', 'visible', 'opacity-100');
+
+            if (modalBox) {
+                modalBox.classList.add('translate-y-4', 'scale-95', 'opacity-0');
+                modalBox.classList.remove('translate-y-0', 'scale-100', 'opacity-100');
+            }
+            lenis.start();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeGalleryModal();
+        });
+
+        // 8. GSAP Animations (Respecting Reduced Motion)
+        const mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            // Hero Load Timeline + Floating Bento
+            const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.75 } });
+            heroTl
+                .from('.hero-item', {
+                    y: 22,
+                    opacity: 0,
+                    stagger: 0.09,
+                    clearProps: 'transform'
+                })
+                .from(
+                    '.hero-mesh + section .grid > div',
+                    {
+                        y: 28,
+                        opacity: 0,
+                        stagger: 0.1,
+                        duration: 0.8,
+                        clearProps: 'transform'
+                    },
+                    '-=0.45'
+                );
+
+            // Section Headers ScrollTrigger
+            const headers = [
+                '#layanan > div:first-child',
+                '#catalog > div > div:first-child',
+                '#galeri > div:first-child',
+                '#mitra > div:first-child'
+            ];
+
+            headers.forEach((selector) => {
+                const el = document.querySelector(selector);
+                if (!el) return;
+                gsap.fromTo(
+                    el,
+                    { y: 24, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.7,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 88%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            // Staggered Grids ScrollTrigger
+            const grids = [
+                { trigger: '#layanan .grid', items: '#layanan .grid > div' },
+                { trigger: '#catalog-grid', items: '#catalog-grid > article' },
+                { trigger: '#galeri .grid', items: '#galeri .grid > button' }
+            ];
+
+            grids.forEach(({ trigger, items }) => {
+                const triggerEl = document.querySelector(trigger);
+                if (!triggerEl) return;
+                gsap.fromTo(
+                    items,
+                    { y: 28, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.65,
+                        stagger: 0.075,
+                        ease: 'power3.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: triggerEl,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            // Konsultasi Card ScrollTrigger
+            const konsultasiCard = document.querySelector('#konsultasi > div');
+            if (konsultasiCard) {
+                gsap.fromTo(
+                    konsultasiCard,
+                    { y: 30, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.75,
+                        ease: 'power3.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: konsultasiCard,
+                            start: 'top 86%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            }
+        });
+    </script>
+
+</body>
+
+</html>
