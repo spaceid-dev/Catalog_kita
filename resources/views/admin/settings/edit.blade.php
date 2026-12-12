@@ -322,4 +322,50 @@
             </button>
         </div>
     </form>
+
+    {{-- Akun Admin & Ganti Kata Sandi --}}
+    <form action="{{ route('admin.account.update') }}" method="POST" class="mt-8 rounded-3xl border border-stone-200/70 bg-white p-6 shadow-[0_4px_24px_rgba(28,29,34,0.03)]">
+        @csrf
+        @method('PUT')
+
+        <h2 class="font-mono text-xs font-semibold tracking-wider text-stone-400 uppercase">06 / Akun Admin & Ganti Kata Sandi</h2>
+        <p class="mt-1 text-xs text-stone-500">Ubah username/email login atau kata sandi admin. Wajib isi kata sandi saat ini untuk keamanan.</p>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label class="block text-xs font-semibold text-stone-700">Nama Tampilan Admin</label>
+                <input type="text" name="name" value="{{ old('name', auth()->user()->name) }}" required
+                    class="mt-1.5 w-full rounded-xl border-stone-200 bg-[#F8F7F4] px-4 py-2.5 text-sm focus:border-[#1C1D22] focus:bg-white" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-stone-700">Username / Email Login</label>
+                <input type="text" name="email" value="{{ old('email', auth()->user()->email) }}" required
+                    class="mt-1.5 w-full rounded-xl border-stone-200 bg-[#F8F7F4] px-4 py-2.5 text-sm focus:border-[#1C1D22] focus:bg-white" />
+            </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+                <label class="block text-xs font-semibold text-stone-700">Kata Sandi Saat Ini *</label>
+                <input type="password" name="current_password" autocomplete="current-password" required
+                    class="mt-1.5 w-full rounded-xl border-stone-200 bg-[#F8F7F4] px-4 py-2.5 text-sm focus:border-[#1C1D22] focus:bg-white" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-stone-700">Kata Sandi Baru (Opsional)</label>
+                <input type="password" name="new_password" autocomplete="new-password" placeholder="Kosongkan jika tidak diganti"
+                    class="mt-1.5 w-full rounded-xl border-stone-200 bg-[#F8F7F4] px-4 py-2.5 text-sm focus:border-[#1C1D22] focus:bg-white" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-stone-700">Ulangi Kata Sandi Baru</label>
+                <input type="password" name="new_password_confirmation" autocomplete="new-password" placeholder="Ketik ulang kata sandi baru"
+                    class="mt-1.5 w-full rounded-xl border-stone-200 bg-[#F8F7F4] px-4 py-2.5 text-sm focus:border-[#1C1D22] focus:bg-white" />
+            </div>
+        </div>
+
+        <div class="mt-5 flex justify-end">
+            <button type="submit" class="rounded-full bg-amber-400 px-7 py-2.5 text-xs font-bold text-[#1C1D22] shadow-sm transition hover:bg-amber-300">
+                Simpan Akun & Kata Sandi
+            </button>
+        </div>
+    </form>
 @endsection

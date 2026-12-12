@@ -33,17 +33,17 @@
             </div>
         @endif
 
-        <form action="{{ route('admin.login.submit') }}" method="POST" class="mt-6 space-y-4">
+        <form action="{{ route('admin.login.submit') }}" method="POST" autocomplete="off" class="mt-6 space-y-4">
             @csrf
             <div>
-                <label for="email" class="block text-xs font-semibold text-stone-700">Email</label>
-                <input type="email" id="email" name="email" value="{{ old('email', 'admin@kalaruang.live') }}" required autofocus
+                <label for="email" class="block text-xs font-semibold text-stone-700">Username / Email</label>
+                <input type="text" id="email" name="email" value="{{ old('email') }}" placeholder="Masukkan username atau email" autocomplete="username" required autofocus
                     class="mt-1.5 w-full rounded-2xl border-stone-200 bg-[#F8F7F4] px-4 py-3 text-sm focus:border-[#1C1D22] focus:bg-white focus:ring-[#1C1D22]/10" />
             </div>
 
             <div>
                 <label for="password" class="block text-xs font-semibold text-stone-700">Kata Sandi</label>
-                <input type="password" id="password" name="password" required
+                <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required
                     class="mt-1.5 w-full rounded-2xl border-stone-200 bg-[#F8F7F4] px-4 py-3 text-sm focus:border-[#1C1D22] focus:bg-white focus:ring-[#1C1D22]/10" />
             </div>
 

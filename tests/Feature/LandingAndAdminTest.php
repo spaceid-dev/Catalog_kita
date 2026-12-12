@@ -78,15 +78,37 @@ class LandingAndAdminTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
     }
 
+    public function test_admin_login_form_has_empty_username_field(): void
+    {
+        $response = $this->get('/admin/login');
+        $response->assertOk();
+        $response->assertDontSee('admin@kalaruang.live');
+        $response->assertDontSee('value="bright"', false);
+    }
+
     public function test_admin_can_login_and_manage_services_and_catalog(): void
     {
         $this->seed();
-        $admin = User::where('email', 'admin@kalaruang.live')->firstOrFail();
+        $admin = User::where('email', 'bright')->firstOrFail();
 
         $this->post('/admin/login', [
-            'email' => $admin->email,
-            'password' => 'password',
+            'email' => 'bright',
+            'password' => 'bright',
         ])->assertRedirect('/admin');
+
+        $this->actingAs($admin)
+            ->put(route('admin.account.update'), [
+                'name' => 'Admin Baru',
+                'email' => 'bright_admin',
+                'current_password' => 'bright',
+                'new_password' => 'secret123',
+                'new_password_confirmation' => 'secret123',
+            ])
+            ->assertRedirect();
+
+        $admin->refresh();
+        $this->assertSame('bright_admin', $admin->email);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('secret123', $admin->password));
 
         $this->actingAs($admin)
             ->post('/admin/services', [

@@ -44,5 +44,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SiteSettingController::class, 'update'])->name('settings.update');
+        Route::put('/account', [AuthController::class, 'updateAccount'])->name('account.update');
     });
 });

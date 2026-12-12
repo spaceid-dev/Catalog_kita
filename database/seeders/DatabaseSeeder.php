@@ -17,10 +17,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@kalaruang.live'],
+            ['email' => 'bright'],
             [
                 'name' => 'Admin Bright Pantura',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('bright'),
                 'email_verified_at' => now(),
             ]
         );
