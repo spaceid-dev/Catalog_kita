@@ -22,11 +22,15 @@ class SiteSettingController extends Controller
 
     public function update(UpdateSiteSettingRequest $request): RedirectResponse
     {
-        $this->siteSettingService->updateBatch(
-            $request->validated(),
-            $request->file('site_logo'),
-            $request->file('bento_gambar')
-        );
+        try {
+            $this->siteSettingService->updateBatch(
+                $request->validated(),
+                $request->file('site_logo'),
+                $request->file('bento_gambar')
+            );
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return back()->with('sukses', 'Pengaturan situs & logo berhasil disimpan.');
     }

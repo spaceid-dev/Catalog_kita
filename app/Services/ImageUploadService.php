@@ -23,12 +23,19 @@ class ImageUploadService
         }
 
         $directory = trim($directory, '/');
+        $isVercel = isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']);
 
         if ($this->isCloudinaryConfigured()) {
             $cloudinaryUrl = $this->uploadToCloudinary($file, $directory, $converted);
             if ($cloudinaryUrl !== null) {
                 return $cloudinaryUrl;
             }
+
+            if ($isVercel) {
+                throw new \RuntimeException('Gagal mengupload foto ke Cloudinary. Silakan coba lagi atau perkecil ukuran foto.');
+            }
+        } elseif ($isVercel) {
+            throw new \RuntimeException('Konfigurasi Cloudinary belum lengkap di Vercel Environment Variables.');
         }
 
         if ($converted === null) {
@@ -66,10 +73,20 @@ class ImageUploadService
         $folder = trim($rootFolder.($directory !== '' ? '/'.$directory : ''), '/');
         $timestamp = time();
 
+        $mime = strtolower((string) $file->getMimeType());
+        $extension = strtolower($file->getClientOriginalExtension() ?: 'png');
+        $isSvg = $mime === 'image/svg+xml' || $extension === 'svg';
+
         $paramsToSign = [
             'folder' => $folder,
             'timestamp' => $timestamp,
         ];
+
+        // Force Cloudinary server-side WebP conversion for non-SVG images so uploads are always lightweight even without PHP GD WebP
+        if (! $isSvg) {
+            $paramsToSign['format'] = 'webp';
+        }
+
         ksort($paramsToSign);
 
         $signatureBase = collect($paramsToSign)
@@ -79,33 +96,34 @@ class ImageUploadService
 
         $filename = $webpContent !== null
             ? Str::uuid().'.webp'
-            : Str::uuid().'.'.strtolower($file->getClientOriginalExtension() ?: 'png');
+            : Str::uuid().'.'.$extension;
 
         $contents = $webpContent ?? file_get_contents($file->getRealPath());
         if ($contents === false) {
             return null;
         }
 
+        $payload = array_merge($paramsToSign, [
+            'api_key' => $apiKey,
+            'signature' => $signature,
+        ]);
+
         try {
             $response = Http::timeout(25)
+                ->retry(2, 400, throw: false)
                 ->attach('file', $contents, $filename)
-                ->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/upload", [
-                    'api_key' => $apiKey,
-                    'timestamp' => $timestamp,
-                    'folder' => $folder,
-                    'signature' => $signature,
-                ]);
+                ->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/upload", $payload);
 
             if ($response->successful() && filled($response->json('secure_url'))) {
                 return (string) $response->json('secure_url');
             }
 
-            Log::warning('Cloudinary upload failed, falling back to local storage.', [
+            Log::warning('Cloudinary upload failed.', [
                 'status' => $response->status(),
                 'body' => $response->body(),
             ]);
         } catch (\Throwable $e) {
-            Log::warning('Cloudinary upload exception, falling back to local storage.', [
+            Log::warning('Cloudinary upload exception.', [
                 'message' => $e->getMessage(),
             ]);
         }

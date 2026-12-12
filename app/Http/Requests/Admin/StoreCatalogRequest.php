@@ -29,7 +29,7 @@ class StoreCatalogRequest extends FormRequest
             'spesifikasi' => ['nullable', 'string', 'max:150'],
             'harga' => ['required', 'integer', 'min:0'],
             'satuan_harga' => ['nullable', 'string', 'max:30'],
-            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'gambar_url' => ['nullable', 'url', 'max:255'],
             'is_aktif' => ['nullable', 'boolean'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:999'],

@@ -27,7 +27,11 @@ class ServiceController extends Controller
 
     public function store(StoreServiceRequest $request): RedirectResponse
     {
-        $this->serviceItemService->create($request->validated(), $request->file('gambar'));
+        try {
+            $this->serviceItemService->create($request->validated(), $request->file('gambar'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.services.index')->with('sukses', 'Layanan berhasil ditambahkan.');
     }
@@ -39,7 +43,11 @@ class ServiceController extends Controller
 
     public function update(StoreServiceRequest $request, Service $service): RedirectResponse
     {
-        $this->serviceItemService->update($service, $request->validated(), $request->file('gambar'));
+        try {
+            $this->serviceItemService->update($service, $request->validated(), $request->file('gambar'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.services.index')->with('sukses', 'Layanan berhasil diperbarui.');
     }

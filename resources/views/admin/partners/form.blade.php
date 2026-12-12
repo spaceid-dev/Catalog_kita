@@ -43,8 +43,22 @@
                 </div>
             </div>
 
+            @if ($partner->exists && $partner->logo_path)
+                <div class="flex items-center gap-4 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
+                    <img src="{{ $partner->logo_url }}" alt="{{ $partner->nama }}" class="h-12 w-24 shrink-0 rounded-lg object-contain bg-white p-1.5 border border-slate-200" />
+                    <div class="min-w-0 text-xs">
+                        <p class="font-semibold text-slate-700">Logo Mitra Saat Ini</p>
+                        @if (str_contains((string) $partner->logo_path, 'res.cloudinary.com'))
+                            <span class="mt-1 inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">✓ Tersimpan Permanen di Cloudinary</span>
+                        @else
+                            <span class="mt-1 inline-block rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">Logo Lokal</span>
+                        @endif
+                    </div>
+                </div>
+            @endif
+
             <div>
-                <label class="block text-xs font-semibold text-slate-700">Upload Logo Custom (Opsional, PNG/SVG)</label>
+                <label class="block text-xs font-semibold text-slate-700">Upload Logo Custom (Opsional, PNG/SVG/WebP, maks 2 MB)</label>
                 <input type="file" name="logo" accept="image/*" class="mt-1.5 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
             </div>
 

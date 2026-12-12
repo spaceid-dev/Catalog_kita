@@ -71,6 +71,34 @@ class ImageUploadServiceTest extends TestCase
             $url
         );
 
-        Http::assertSent(fn ($request) => $request->url() === 'https://api.cloudinary.com/v1_1/demo-cloud/image/upload');
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.cloudinary.com/v1_1/demo-cloud/image/upload'
+            && str_contains($request->body(), 'name="format"')
+            && str_contains($request->body(), 'webp'));
+    }
+
+    public function test_it_throws_exception_instead_of_falling_back_to_tmp_on_vercel(): void
+    {
+        config()->set('services.cloudinary', [
+            'cloud_name' => 'demo-cloud',
+            'api_key' => 'demo-key',
+            'api_secret' => 'demo-secret',
+            'folder' => 'bright-pantura',
+        ]);
+
+        Http::fake([
+            'https://api.cloudinary.com/v1_1/demo-cloud/image/upload' => Http::response(['error' => 'failed'], 500),
+        ]);
+
+        $_ENV['VERCEL'] = '1';
+
+        try {
+            $this->expectException(\RuntimeException::class);
+
+            $service = new ImageUploadService();
+            $file = UploadedFile::fake()->image('etalase.jpg', 1200, 800);
+            $service->upload($file, 'katalog');
+        } finally {
+            unset($_ENV['VERCEL']);
+        }
     }
 }

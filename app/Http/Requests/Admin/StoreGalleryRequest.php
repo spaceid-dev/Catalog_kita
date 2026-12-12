@@ -19,7 +19,7 @@ class StoreGalleryRequest extends FormRequest
             'lokasi' => ['required', 'string', 'max:120'],
             'info_peserta' => ['required', 'string', 'max:80'],
             'catatan_teknis' => ['nullable', 'string', 'max:255'],
-            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'gambar_url' => ['nullable', 'url', 'max:255'],
             'is_unggulan' => ['nullable', 'boolean'],
             'is_aktif' => ['nullable', 'boolean'],

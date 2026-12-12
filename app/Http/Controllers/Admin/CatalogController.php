@@ -27,7 +27,11 @@ class CatalogController extends Controller
 
     public function store(StoreCatalogRequest $request): RedirectResponse
     {
-        $this->catalogService->create($request->validated(), $request->file('gambar'));
+        try {
+            $this->catalogService->create($request->validated(), $request->file('gambar'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.catalogs.index')->with('sukses', 'Item katalog berhasil ditambahkan.');
     }
@@ -39,7 +43,11 @@ class CatalogController extends Controller
 
     public function update(StoreCatalogRequest $request, CatalogItem $catalog): RedirectResponse
     {
-        $this->catalogService->update($catalog, $request->validated(), $request->file('gambar'));
+        try {
+            $this->catalogService->update($catalog, $request->validated(), $request->file('gambar'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.catalogs.index')->with('sukses', 'Item katalog berhasil diperbarui.');
     }

@@ -21,7 +21,7 @@ class StoreServiceRequest extends FormRequest
             'tim_terlibat_text' => ['nullable', 'string', 'max:500'],
             'ikon' => ['required', 'string', 'in:presentation,rocket,trophy,music,users,video,building,shield'],
             'label_tautan' => ['required', 'string', 'max:60'],
-            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'gambar_url' => ['nullable', 'url', 'max:255'],
             'is_unggulan' => ['nullable', 'boolean'],
             'is_aktif' => ['nullable', 'boolean'],

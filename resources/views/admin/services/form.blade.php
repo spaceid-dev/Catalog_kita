@@ -70,9 +70,23 @@
                 </div>
             </div>
 
+            @if ($service->exists && $service->gambar_path)
+                <div class="flex items-center gap-4 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
+                    <img src="{{ $service->gambar_url }}" alt="{{ $service->judul }}" class="h-16 w-24 shrink-0 rounded-lg object-cover bg-slate-200" />
+                    <div class="min-w-0 text-xs">
+                        <p class="font-semibold text-slate-700">Foto Banner Saat Ini</p>
+                        @if (str_contains((string) $service->gambar_path, 'res.cloudinary.com'))
+                            <span class="mt-1 inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">✓ Tersimpan Permanen di Cloudinary</span>
+                        @else
+                            <span class="mt-1 inline-block rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">URL / Gambar Bawaan</span>
+                        @endif
+                    </div>
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700">Upload Foto Banner Detail</label>
+                    <label class="block text-xs font-semibold text-slate-700">Upload Foto Banner Detail (Otomatis WebP, maks 4 MB)</label>
                     <input type="file" name="gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
                 </div>
                 <div>

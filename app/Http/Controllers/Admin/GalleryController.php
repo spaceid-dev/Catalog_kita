@@ -27,7 +27,11 @@ class GalleryController extends Controller
 
     public function store(StoreGalleryRequest $request): RedirectResponse
     {
-        $this->galleryService->create($request->validated(), $request->file('gambar'));
+        try {
+            $this->galleryService->create($request->validated(), $request->file('gambar'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.galleries.index')->with('sukses', 'Foto galeri berhasil ditambahkan.');
     }
@@ -39,7 +43,11 @@ class GalleryController extends Controller
 
     public function update(StoreGalleryRequest $request, Gallery $gallery): RedirectResponse
     {
-        $this->galleryService->update($gallery, $request->validated(), $request->file('gambar'));
+        try {
+            $this->galleryService->update($gallery, $request->validated(), $request->file('gambar'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['gambar' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.galleries.index')->with('sukses', 'Foto galeri berhasil diperbarui.');
     }

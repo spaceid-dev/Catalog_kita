@@ -227,6 +227,118 @@
                     localStorage.setItem('kr_admin_sidebar_expanded', String(next));
                 });
             }
+
+            // Auto-compress uploaded images to WebP in browser (max 1600px) so large phone photos never hit Vercel 4.5MB limit
+            const MAX_WIDTH = 1600;
+            const WEBP_QUALITY = 0.82;
+
+            function formatBytes(bytes) {
+                if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+                return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+            }
+
+            function compressImageToWebp(file) {
+                return new Promise((resolve) => {
+                    if (!file || !file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+                        resolve(null);
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onerror = () => resolve(null);
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onerror = () => resolve(null);
+                        img.onload = () => {
+                            let width = img.naturalWidth || img.width;
+                            let height = img.naturalHeight || img.height;
+
+                            if (width > MAX_WIDTH) {
+                                height = Math.round((height / width) * MAX_WIDTH);
+                                width = MAX_WIDTH;
+                            }
+
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            if (!ctx) {
+                                resolve(null);
+                                return;
+                            }
+                            ctx.drawImage(img, 0, 0, width, height);
+
+                            canvas.toBlob((blob) => {
+                                if (!blob) {
+                                    resolve(null);
+                                    return;
+                                }
+                                const baseName = file.name.replace(/\.[^.]+$/, '') || 'upload';
+                                const outType = blob.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+                                const outExt = outType === 'image/webp' ? '.webp' : '.jpg';
+                                const compressedFile = new File([blob], baseName + outExt, {
+                                    type: outType,
+                                    lastModified: Date.now(),
+                                });
+                                resolve(compressedFile);
+                            }, 'image/webp', WEBP_QUALITY);
+                        };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            document.querySelectorAll('input[type="file"][accept*="image"]').forEach((input) => {
+                input.addEventListener('change', async () => {
+                    const original = input.files && input.files[0];
+                    if (!original) return;
+
+                    const parent = input.closest('div') || input.parentElement;
+                    let statusEl = parent.querySelector('.js-upload-status');
+                    if (!statusEl) {
+                        statusEl = document.createElement('div');
+                        statusEl.className = 'js-upload-status mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] text-slate-600';
+                        parent.appendChild(statusEl);
+                    }
+
+                    statusEl.innerHTML = '<span>Mengompres foto ke WebP...</span>';
+
+                    const compressed = await compressImageToWebp(original);
+                    let activeFile = original;
+
+                    if (compressed && typeof DataTransfer !== 'undefined') {
+                        const dt = new DataTransfer();
+                        dt.items.add(compressed);
+                        input.files = dt.files;
+                        activeFile = compressed;
+                    }
+
+                    const previewUrl = URL.createObjectURL(activeFile);
+                    const infoText = compressed
+                        ? `Siap upload (WebP): ${formatBytes(original.size)} → <strong class="text-emerald-700">${formatBytes(activeFile.size)}</strong>`
+                        : `Siap upload: <strong>${formatBytes(activeFile.size)}</strong>`;
+
+                    statusEl.innerHTML = `
+                        <img src="${previewUrl}" alt="Preview" class="h-12 w-16 shrink-0 rounded-lg object-cover bg-white border border-slate-200" />
+                        <div class="min-w-0 leading-relaxed">
+                            <p class="font-semibold text-emerald-700">✓ ${infoText}</p>
+                            <p class="truncate text-[10px] text-slate-400">${activeFile.name}</p>
+                        </div>
+                    `;
+                });
+            });
+
+            document.querySelectorAll('form[enctype="multipart/form-data"]').forEach((form) => {
+                form.addEventListener('submit', () => {
+                    const btn = form.querySelector('button[type="submit"]');
+                    if (btn && !btn.disabled) {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-70', 'cursor-wait');
+                        btn.textContent = 'Mengupload & Menyimpan...';
+                    }
+                });
+            });
         })();
     </script>
 </body>

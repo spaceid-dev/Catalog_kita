@@ -40,7 +40,7 @@ class UpdateSiteSettingRequest extends FormRequest
             'bento_vendor_count' => ['required', 'string', 'max:120'],
             'bento_ketepatan' => ['required', 'string', 'max:20'],
             'bento_ketepatan_ket' => ['required', 'string', 'max:250'],
-            'bento_gambar' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:3072'],
+            'bento_gambar' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:4096'],
             'bento_gambar_url' => ['nullable', 'url', 'max:500'],
             'bento_repeat_judul' => ['required', 'string', 'max:100'],
             'bento_repeat_ket' => ['required', 'string', 'max:120'],

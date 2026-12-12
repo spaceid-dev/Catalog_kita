@@ -27,7 +27,11 @@ class PartnerController extends Controller
 
     public function store(StorePartnerRequest $request): RedirectResponse
     {
-        $this->partnerService->create($request->validated(), $request->file('logo'));
+        try {
+            $this->partnerService->create($request->validated(), $request->file('logo'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['logo' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.partners.index')->with('sukses', 'Mitra berhasil ditambahkan.');
     }
@@ -39,7 +43,11 @@ class PartnerController extends Controller
 
     public function update(StorePartnerRequest $request, Partner $partner): RedirectResponse
     {
-        $this->partnerService->update($partner, $request->validated(), $request->file('logo'));
+        try {
+            $this->partnerService->update($partner, $request->validated(), $request->file('logo'));
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->withErrors(['logo' => $e->getMessage()]);
+        }
 
         return redirect()->route('admin.partners.index')->with('sukses', 'Mitra berhasil diperbarui.');
     }
