@@ -44,7 +44,7 @@
                                 onclick="openGalleryModal(this)"
                                 data-src="{{ $gallery->gambar_url }}"
                                 data-title="{{ $gallery->judul }}"
-                                data-meta="{{ $gallery->lokasi }} • {{ $gallery->info_peserta }}{{ $gallery->catatan_teknis ? ' • ' . $gallery->catatan_teknis : '' }}"
+                                data-meta="{{ collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ') }}"
                                 class="group relative block w-full overflow-hidden rounded-2xl bg-slate-100 text-left shadow-sm">
                                 <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}" loading="lazy" decoding="async"
                                     class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -73,9 +73,11 @@
                                 <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium text-slate-700 sm:text-xs">
                                     📍 {{ $gallery->lokasi }}
                                 </span>
-                                <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] font-medium text-slate-700 sm:text-xs">
-                                    {{ $gallery->info_peserta }}
-                                </span>
+                                @if ($gallery->info_peserta)
+                                    <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] font-medium text-slate-700 sm:text-xs">
+                                        {{ $gallery->info_peserta }}
+                                    </span>
+                                @endif
                             </div>
 
                             <div class="mt-4 flex flex-wrap items-center gap-4 sm:mt-7">
@@ -83,7 +85,7 @@
                                     onclick="openGalleryModal(this)"
                                     data-src="{{ $gallery->gambar_url }}"
                                     data-title="{{ $gallery->judul }}"
-                                    data-meta="{{ $gallery->lokasi }} • {{ $gallery->info_peserta }}{{ $gallery->catatan_teknis ? ' • ' . $gallery->catatan_teknis : '' }}"
+                                    data-meta="{{ collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ') }}"
                                     class="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-500">
                                     <span>Lihat Detail Foto</span>
                                     <span>↗</span>

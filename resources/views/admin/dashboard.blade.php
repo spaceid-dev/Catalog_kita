@@ -69,7 +69,9 @@
                         </div>
                         <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                             <span class="rounded-full bg-[#F8F7F4] px-3 py-1 font-medium text-stone-700">{{ $featuredGallery->lokasi }}</span>
-                            <span class="rounded-full bg-amber-400/90 px-3 py-1 font-mono text-[11px] font-bold text-[#1C1D22]">{{ $featuredGallery->info_peserta }}</span>
+                            @if ($featuredGallery->info_peserta)
+                                <span class="rounded-full bg-amber-400/90 px-3 py-1 font-mono text-[11px] font-bold text-[#1C1D22]">{{ $featuredGallery->info_peserta }}</span>
+                            @endif
                         </div>
                     @endif
                 </div>

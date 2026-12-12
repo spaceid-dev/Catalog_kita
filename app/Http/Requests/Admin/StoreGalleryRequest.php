@@ -17,7 +17,7 @@ class StoreGalleryRequest extends FormRequest
             'kategori' => ['required', 'string', 'max:80'],
             'judul' => ['required', 'string', 'max:150'],
             'lokasi' => ['required', 'string', 'max:120'],
-            'info_peserta' => ['required', 'string', 'max:80'],
+            'info_peserta' => ['nullable', 'string', 'max:80'],
             'catatan_teknis' => ['nullable', 'string', 'max:255'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'gambar_url' => ['nullable', 'url', 'max:255'],

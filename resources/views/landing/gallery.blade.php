@@ -79,7 +79,7 @@
                     onclick="openGalleryModal(this)"
                     data-src="{{ $gallery->gambar_url }}"
                     data-title="{{ $gallery->judul }}"
-                    data-meta="{{ $gallery->lokasi }} • {{ $gallery->info_peserta }}{{ $gallery->catatan_teknis ? ' • ' . $gallery->catatan_teknis : '' }}"
+                    data-meta="{{ collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ') }}"
                     class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-blue-200 hover:shadow-lg">
                     <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                         <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}" loading="lazy" decoding="async"
@@ -100,7 +100,9 @@
                         </div>
                         <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-500">
                             <span>{{ $gallery->lokasi }}</span>
-                            <span>{{ $gallery->info_peserta }}</span>
+                            @if ($gallery->info_peserta)
+                                <span>{{ $gallery->info_peserta }}</span>
+                            @endif
                         </div>
                     </div>
                 </button>

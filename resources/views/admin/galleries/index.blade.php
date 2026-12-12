@@ -28,7 +28,7 @@
                 </div>
                 <div class="p-5">
                     <h3 class="text-sm font-bold text-slate-900">{{ $gallery->judul }}</h3>
-                    <p class="mt-1 text-xs text-slate-500">{{ $gallery->lokasi }} · {{ $gallery->info_peserta }}</p>
+                    <p class="mt-1 text-xs text-slate-500">{{ $gallery->lokasi }}@if ($gallery->info_peserta) · {{ $gallery->info_peserta }}@endif</p>
                     <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
                         <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold {{ $gallery->is_aktif ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">
                             {{ $gallery->is_aktif ? 'Aktif' : 'Nonaktif' }}

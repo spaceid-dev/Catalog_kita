@@ -150,12 +150,13 @@ class AdminCrudTest extends TestCase
             'kategori' => 'Corporate Event',
             'judul' => 'Annual Gathering Updated',
             'lokasi' => 'Pekalongan',
-            'info_peserta' => '600 Peserta',
+            'info_peserta' => '',
             'is_aktif' => 1,
             'urutan' => 1,
         ])->assertRedirect(route('admin.galleries.index'));
 
         $this->assertSame('Annual Gathering Updated', $gallery->fresh()->judul);
+        $this->assertNull($gallery->fresh()->info_peserta);
 
         $this->actingAs($admin)->delete(route('admin.galleries.destroy', $gallery))
             ->assertRedirect(route('admin.galleries.index'));
