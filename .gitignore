@@ -13,7 +13,6 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
 /public/hot
 /public/storage
 /storage/*.key
@@ -24,3 +23,5 @@ Homestead.yaml
 Thumbs.db
 
 *.zip
+*.local.md
+DEPLOY_SECRETS.local.md
