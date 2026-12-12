@@ -63,22 +63,16 @@
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700">Foto Utama — 1 dari maks. 4 foto (Otomatis WebP)</label>
-                    <input type="file" name="gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700">Atau URL Foto Utama</label>
-                    <input type="url" name="gambar_url" value="{{ old('gambar_url', str_starts_with((string) $gallery->gambar_path, 'http') ? $gallery->gambar_path : '') }}" placeholder="https://..."
-                        class="mt-1.5 w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:border-blue-500 focus:bg-white" />
-                </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700">Upload Foto Utama (Otomatis WebP, maks 4 MB)</label>
+                <input type="file" name="gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
             </div>
 
             {{-- Foto Tambahan (Maks 3 lagi, total 4 foto per tema) --}}
             @php
                 $existingExtras = (array) ($gallery->gambar_tambahan ?? []);
-                $remainingSlots = max(0, 3 - count($existingExtras));
+                $totalCurrentPhotos = ($gallery->gambar_path ? 1 : 0) + count($existingExtras);
+                $remainingSlots = max(0, 4 - max(1, $totalCurrentPhotos));
             @endphp
             <div class="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -87,7 +81,7 @@
                         <p class="text-[11px] text-slate-500">Total maksimal 4 foto per tema (1 Foto Utama + 3 Foto Tambahan). Bisa pilih sekaligus.</p>
                     </div>
                     <span class="rounded-full bg-blue-50 px-2.5 py-1 font-mono text-[10px] font-semibold text-blue-700">
-                        {{ 1 + count($existingExtras) }} / 4 Foto
+                        {{ $totalCurrentPhotos }} / 4 Foto
                     </span>
                 </div>
 

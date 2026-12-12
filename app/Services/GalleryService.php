@@ -28,6 +28,11 @@ class GalleryService
             }
         }
 
+        // If main photo wasn't uploaded, promote the first extra photo to main photo so no fake placeholder appears
+        if (! $gambarPath && ! empty($extraPaths)) {
+            $gambarPath = array_shift($extraPaths);
+        }
+
         $gallery = Gallery::create([
             'kategori' => $data['kategori'],
             'judul' => $data['judul'],
@@ -76,6 +81,11 @@ class GalleryService
             if ($extraFile instanceof UploadedFile) {
                 $existingExtras[] = $this->imageUploadService->upload($extraFile, 'galeri');
             }
+        }
+
+        // If main photo is empty, promote first extra photo to main photo
+        if (! $gambarPath && ! empty($existingExtras)) {
+            $gambarPath = array_shift($existingExtras);
         }
 
         $gallery->update([

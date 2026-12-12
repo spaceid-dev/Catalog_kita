@@ -41,7 +41,16 @@ class Gallery extends Model
 
     public function getGambarUrlAttribute(): string
     {
-        return self::resolveUrl($this->gambar_path);
+        if ($this->gambar_path) {
+            return self::resolveUrl($this->gambar_path);
+        }
+
+        $extras = array_values(array_filter((array) ($this->gambar_tambahan ?? [])));
+        if (! empty($extras)) {
+            return self::resolveUrl($extras[0]);
+        }
+
+        return self::resolveUrl(null);
     }
 
     /**
@@ -51,12 +60,20 @@ class Gallery extends Model
      */
     public function getSemuaGambarUrlsAttribute(): array
     {
-        $urls = [$this->gambar_url];
+        $urls = [];
+
+        if ($this->gambar_path) {
+            $urls[] = self::resolveUrl($this->gambar_path);
+        }
 
         foreach ((array) ($this->gambar_tambahan ?? []) as $extraPath) {
             if (is_string($extraPath) && trim($extraPath) !== '') {
                 $urls[] = self::resolveUrl($extraPath);
             }
+        }
+
+        if (empty($urls)) {
+            return [self::resolveUrl(null)];
         }
 
         return array_slice(array_values(array_unique($urls)), 0, 4);

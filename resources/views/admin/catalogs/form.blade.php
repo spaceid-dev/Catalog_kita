@@ -78,16 +78,9 @@
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700">Upload Gambar (Otomatis WebP, maks 4 MB)</label>
-                    <input type="file" name="gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700">Atau URL Gambar</label>
-                    <input type="url" name="gambar_url" value="{{ old('gambar_url', str_starts_with((string) $catalog->gambar_path, 'http') ? $catalog->gambar_path : '') }}" placeholder="https://..."
-                        class="mt-1.5 w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:border-blue-500 focus:bg-white" />
-                </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700">Upload Gambar (Otomatis WebP, maks 4 MB)</label>
+                <input type="file" name="gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
             </div>
 
             <label class="flex items-center gap-2 pt-2 text-xs font-medium text-slate-700">

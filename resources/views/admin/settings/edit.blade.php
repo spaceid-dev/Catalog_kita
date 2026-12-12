@@ -196,16 +196,9 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                        <label class="block text-xs font-semibold text-stone-700">Upload Gambar Bento Tengah</label>
-                        <input type="file" name="bento_gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-stone-500 file:mr-3 file:rounded-full file:border-0 file:bg-[#1C1D22] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-stone-800" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-stone-700">Atau URL Gambar Bento</label>
-                        <input type="url" name="bento_gambar_url" value="{{ old('bento_gambar_url', str_starts_with((string) ($settings['bento_gambar'] ?? ''), 'http') ? $settings['bento_gambar'] : '') }}"
-                            class="mt-1.5 w-full rounded-xl border-stone-200 bg-[#F8F7F4] px-4 py-2.5 text-sm focus:border-[#1C1D22] focus:bg-white" />
-                    </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700">Upload Gambar Bento Tengah (Otomatis WebP, maks 4 MB)</label>
+                    <input type="file" name="bento_gambar" accept="image/*" class="mt-1.5 block w-full text-xs text-stone-500 file:mr-3 file:rounded-full file:border-0 file:bg-[#1C1D22] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-stone-800" />
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
