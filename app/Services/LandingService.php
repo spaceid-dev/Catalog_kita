@@ -37,7 +37,7 @@ class LandingService
 
     public function getGalleryPageData(?string $category = null): array
     {
-        $categories = Gallery::aktif()
+        $categories = Gallery::where('is_aktif', true)
             ->select('kategori')
             ->distinct()
             ->orderBy('kategori')
