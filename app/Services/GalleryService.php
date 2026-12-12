@@ -12,11 +12,21 @@ class GalleryService
         private readonly LandingService $landingService,
     ) {}
 
-    public function create(array $data, ?UploadedFile $image = null): Gallery
+    /**
+     * @param  array<int, UploadedFile>  $extraImages
+     */
+    public function create(array $data, ?UploadedFile $image = null, array $extraImages = []): Gallery
     {
         $gambarPath = $image
             ? $this->imageUploadService->upload($image, 'galeri')
             : ($data['gambar_url'] ?? null);
+
+        $extraPaths = [];
+        foreach (array_slice(array_filter($extraImages), 0, 3) as $extraFile) {
+            if ($extraFile instanceof UploadedFile) {
+                $extraPaths[] = $this->imageUploadService->upload($extraFile, 'galeri');
+            }
+        }
 
         $gallery = Gallery::create([
             'kategori' => $data['kategori'],
@@ -25,6 +35,7 @@ class GalleryService
             'info_peserta' => filled($data['info_peserta'] ?? null) ? trim($data['info_peserta']) : null,
             'catatan_teknis' => $data['catatan_teknis'] ?? null,
             'gambar_path' => $gambarPath,
+            'gambar_tambahan' => $extraPaths,
             'is_unggulan' => (bool) ($data['is_unggulan'] ?? false),
             'is_aktif' => (bool) ($data['is_aktif'] ?? true),
             'urutan' => (int) ($data['urutan'] ?? 0),
@@ -35,7 +46,10 @@ class GalleryService
         return $gallery;
     }
 
-    public function update(Gallery $gallery, array $data, ?UploadedFile $image = null): Gallery
+    /**
+     * @param  array<int, UploadedFile>  $extraImages
+     */
+    public function update(Gallery $gallery, array $data, ?UploadedFile $image = null, array $extraImages = []): Gallery
     {
         $gambarPath = $gallery->gambar_path;
 
@@ -47,6 +61,23 @@ class GalleryService
             $gambarPath = $data['gambar_url'];
         }
 
+        $toRemove = (array) ($data['hapus_gambar_tambahan'] ?? []);
+        $existingExtras = [];
+        foreach ((array) ($gallery->gambar_tambahan ?? []) as $existingPath) {
+            if (in_array($existingPath, $toRemove, true)) {
+                $this->imageUploadService->deleteIfLocal($existingPath);
+                continue;
+            }
+            $existingExtras[] = $existingPath;
+        }
+
+        $remainingSlots = max(0, 3 - count($existingExtras));
+        foreach (array_slice(array_filter($extraImages), 0, $remainingSlots) as $extraFile) {
+            if ($extraFile instanceof UploadedFile) {
+                $existingExtras[] = $this->imageUploadService->upload($extraFile, 'galeri');
+            }
+        }
+
         $gallery->update([
             'kategori' => $data['kategori'],
             'judul' => $data['judul'],
@@ -54,6 +85,7 @@ class GalleryService
             'info_peserta' => filled($data['info_peserta'] ?? null) ? trim($data['info_peserta']) : null,
             'catatan_teknis' => $data['catatan_teknis'] ?? null,
             'gambar_path' => $gambarPath,
+            'gambar_tambahan' => array_slice(array_values($existingExtras), 0, 3),
             'is_unggulan' => (bool) ($data['is_unggulan'] ?? false),
             'is_aktif' => (bool) ($data['is_aktif'] ?? false),
             'urutan' => (int) ($data['urutan'] ?? 0),
@@ -67,6 +99,9 @@ class GalleryService
     public function delete(Gallery $gallery): void
     {
         $this->imageUploadService->deleteIfLocal($gallery->gambar_path);
+        foreach ((array) ($gallery->gambar_tambahan ?? []) as $extraPath) {
+            $this->imageUploadService->deleteIfLocal($extraPath);
+        }
         $gallery->delete();
         $this->landingService->clearCache();
     }

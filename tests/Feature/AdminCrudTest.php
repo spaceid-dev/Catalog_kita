@@ -135,6 +135,11 @@ class AdminCrudTest extends TestCase
             'info_peserta' => '500 Peserta',
             'catatan_teknis' => 'LED P3.9 + Line Array',
             'gambar' => UploadedFile::fake()->image('galeri.jpg', 2000, 1000),
+            'gambar_tambahan' => [
+                UploadedFile::fake()->image('galeri-2.jpg', 1200, 800),
+                UploadedFile::fake()->image('galeri-3.png', 1200, 800),
+                UploadedFile::fake()->image('galeri-4.jpg', 1200, 800),
+            ],
             'is_unggulan' => 1,
             'is_aktif' => 1,
             'urutan' => 1,
@@ -143,6 +148,13 @@ class AdminCrudTest extends TestCase
         $gallery = Gallery::firstOrFail();
         $this->assertStringEndsWith('.webp', $gallery->gambar_path);
         Storage::disk('public')->assertExists($gallery->gambar_path);
+        $this->assertCount(3, $gallery->gambar_tambahan);
+        $this->assertCount(4, $gallery->semua_gambar_urls);
+        foreach ($gallery->gambar_tambahan as $extraPath) {
+            Storage::disk('public')->assertExists($extraPath);
+        }
+
+        $removedExtra = $gallery->gambar_tambahan[0];
 
         $this->actingAs($admin)->get(route('admin.galleries.edit', $gallery))->assertOk();
 
@@ -151,12 +163,16 @@ class AdminCrudTest extends TestCase
             'judul' => 'Annual Gathering Updated',
             'lokasi' => 'Pekalongan',
             'info_peserta' => '',
+            'hapus_gambar_tambahan' => [$removedExtra],
             'is_aktif' => 1,
             'urutan' => 1,
         ])->assertRedirect(route('admin.galleries.index'));
 
-        $this->assertSame('Annual Gathering Updated', $gallery->fresh()->judul);
-        $this->assertNull($gallery->fresh()->info_peserta);
+        $gallery->refresh();
+        $this->assertSame('Annual Gathering Updated', $gallery->judul);
+        $this->assertNull($gallery->info_peserta);
+        $this->assertCount(2, $gallery->gambar_tambahan);
+        Storage::disk('public')->assertMissing($removedExtra);
 
         $this->actingAs($admin)->delete(route('admin.galleries.destroy', $gallery))
             ->assertRedirect(route('admin.galleries.index'));

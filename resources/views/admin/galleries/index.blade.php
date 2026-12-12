@@ -20,6 +20,11 @@
                     <span class="absolute top-3 left-3 rounded-full bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-blue-300 backdrop-blur-sm">
                         {{ $gallery->kategori }}
                     </span>
+                    @if (count($gallery->semua_gambar_urls) > 1)
+                        <span class="absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                            {{ count($gallery->semua_gambar_urls) }} Foto
+                        </span>
+                    @endif
                     @if ($gallery->is_unggulan)
                         <span class="absolute top-3 right-3 rounded-full bg-amber-400 px-2.5 py-1 font-mono text-[10px] font-bold text-[#1C1D22] shadow-sm">
                             Landing

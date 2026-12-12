@@ -75,17 +75,28 @@
         {{-- Responsive Gallery Grid --}}
         <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($galleries as $gallery)
+                @php
+                    $allPhotos = $gallery->semua_gambar_urls;
+                    $photoCount = count($allPhotos);
+                @endphp
                 <button type="button"
                     onclick="openGalleryModal(this)"
                     data-src="{{ $gallery->gambar_url }}"
+                    data-images='@json($allPhotos)'
+                    data-index="0"
                     data-title="{{ $gallery->judul }}"
                     data-meta="{{ collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ') }}"
                     class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-blue-200 hover:shadow-lg">
                     <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                         <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}" loading="lazy" decoding="async"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        @if ($photoCount > 1)
+                            <span class="absolute top-3 left-3 rounded-full bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-md">
+                                {{ $photoCount }} Foto
+                            </span>
+                        @endif
                         <span class="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-slate-900 shadow-sm backdrop-blur-md transition group-hover:bg-blue-600 group-hover:text-white">
-                            Perbesar ↗
+                            {{ $photoCount > 1 ? 'Lihat ' . $photoCount . ' Foto ↗' : 'Perbesar ↗' }}
                         </span>
                     </div>
                     <div class="flex flex-1 flex-col justify-between p-5">
@@ -137,13 +148,28 @@
         <div id="gallery-modal-box"
             class="relative w-full max-w-3xl translate-y-4 scale-95 overflow-hidden rounded-3xl border border-white/10 bg-[#060B28] text-white opacity-0 shadow-2xl transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
             <button type="button" onclick="closeGalleryModal()" aria-label="Tutup galeri"
-                class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/80 text-white transition hover:bg-blue-600">
+                class="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/80 text-white transition hover:bg-blue-600">
                 ✕
             </button>
-            <img id="gallery-modal-img" src="" alt="" class="max-h-[70vh] w-full object-cover" />
-            <div class="p-6">
+            <div class="relative bg-slate-950">
+                <img id="gallery-modal-img" src="" alt="" class="max-h-[65vh] w-full object-contain sm:object-cover" />
+                <button type="button" id="gallery-modal-prev" onclick="stepGalleryModal(-1)" aria-label="Foto sebelumnya"
+                    class="hidden absolute top-1/2 left-3 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/80 text-lg text-white transition hover:bg-blue-600">
+                    ‹
+                </button>
+                <button type="button" id="gallery-modal-next" onclick="stepGalleryModal(1)" aria-label="Foto berikutnya"
+                    class="hidden absolute top-1/2 right-3 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/80 text-lg text-white transition hover:bg-blue-600">
+                    ›
+                </button>
+                <span id="gallery-modal-counter"
+                    class="hidden absolute bottom-3 left-3 rounded-full bg-slate-950/80 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
+                    1 / 1
+                </span>
+            </div>
+            <div class="p-5 sm:p-6">
                 <h3 id="gallery-modal-title" class="text-lg font-bold text-white"></h3>
                 <p id="gallery-modal-meta" class="mt-1 text-xs text-slate-300"></p>
+                <div id="gallery-modal-thumbs" class="mt-4 hidden grid-cols-4 gap-2"></div>
             </div>
         </div>
     </div>
@@ -154,12 +180,64 @@
         const modalImg = document.getElementById('gallery-modal-img');
         const modalTitle = document.getElementById('gallery-modal-title');
         const modalMeta = document.getElementById('gallery-modal-meta');
+        const modalPrev = document.getElementById('gallery-modal-prev');
+        const modalNext = document.getElementById('gallery-modal-next');
+        const modalCounter = document.getElementById('gallery-modal-counter');
+        const modalThumbs = document.getElementById('gallery-modal-thumbs');
+        let modalImages = [];
+        let modalIndex = 0;
+
+        function renderGalleryModalSlide() {
+            if (!modalImages.length) return;
+            modalImg.src = modalImages[modalIndex];
+            const hasMulti = modalImages.length > 1;
+            [modalPrev, modalNext].forEach((btn) => {
+                if (!btn) return;
+                btn.classList.toggle('hidden', !hasMulti);
+                btn.classList.toggle('flex', hasMulti);
+            });
+            if (modalCounter) {
+                modalCounter.classList.toggle('hidden', !hasMulti);
+                modalCounter.textContent = `${modalIndex + 1} / ${modalImages.length}`;
+            }
+            if (modalThumbs) {
+                modalThumbs.classList.toggle('hidden', !hasMulti);
+                modalThumbs.classList.toggle('grid', hasMulti);
+                if (hasMulti) {
+                    modalThumbs.innerHTML = modalImages.map((url, idx) => `
+                        <button type="button" onclick="goGalleryModalSlide(${idx})"
+                            class="overflow-hidden rounded-xl border-2 transition ${idx === modalIndex ? 'border-blue-400 opacity-100' : 'border-white/10 opacity-60 hover:opacity-100'}">
+                            <img src="${url}" alt="Foto ${idx + 1}" class="aspect-[16/10] w-full object-cover" />
+                        </button>
+                    `).join('');
+                } else {
+                    modalThumbs.innerHTML = '';
+                }
+            }
+        }
+
+        function goGalleryModalSlide(idx) {
+            if (!modalImages.length) return;
+            modalIndex = (idx + modalImages.length) % modalImages.length;
+            renderGalleryModalSlide();
+        }
+
+        function stepGalleryModal(dir) {
+            goGalleryModalSlide(modalIndex + dir);
+        }
 
         function openGalleryModal(el) {
-            modalImg.src = el.getAttribute('data-src');
-            modalImg.alt = el.getAttribute('data-title');
-            modalTitle.textContent = el.getAttribute('data-title');
-            modalMeta.textContent = el.getAttribute('data-meta');
+            try {
+                const parsed = JSON.parse(el.getAttribute('data-images') || '[]');
+                modalImages = Array.isArray(parsed) && parsed.length ? parsed : [el.getAttribute('data-src')];
+            } catch {
+                modalImages = [el.getAttribute('data-src')];
+            }
+            modalIndex = Math.max(0, Math.min(parseInt(el.getAttribute('data-index') || '0', 10) || 0, modalImages.length - 1));
+            modalImg.alt = el.getAttribute('data-title') || '';
+            modalTitle.textContent = el.getAttribute('data-title') || '';
+            modalMeta.textContent = el.getAttribute('data-meta') || '';
+            renderGalleryModalSlide();
             modal.classList.remove('pointer-events-none', 'invisible', 'opacity-0');
             modal.classList.add('pointer-events-auto', 'visible', 'opacity-100');
             if (modalBox) {
@@ -178,7 +256,10 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (modal.classList.contains('invisible')) return;
             if (e.key === 'Escape') closeGalleryModal();
+            if (e.key === 'ArrowLeft') stepGalleryModal(-1);
+            if (e.key === 'ArrowRight') stepGalleryModal(1);
         });
     </script>
 </body>

@@ -291,41 +291,56 @@
 
             document.querySelectorAll('input[type="file"][accept*="image"]').forEach((input) => {
                 input.addEventListener('change', async () => {
-                    const original = input.files && input.files[0];
-                    if (!original) return;
+                    const selectedFiles = Array.from(input.files || []);
+                    if (!selectedFiles.length) return;
+
+                    const maxFiles = parseInt(input.getAttribute('data-max-files') || (input.multiple ? '3' : '1'), 10);
+                    const limitedFiles = selectedFiles.slice(0, maxFiles);
+                    const wasTrimmed = selectedFiles.length > maxFiles;
 
                     const parent = input.closest('div') || input.parentElement;
                     let statusEl = parent.querySelector('.js-upload-status');
                     if (!statusEl) {
                         statusEl = document.createElement('div');
-                        statusEl.className = 'js-upload-status mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] text-slate-600';
+                        statusEl.className = 'js-upload-status mt-2 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] text-slate-600';
                         parent.appendChild(statusEl);
                     }
 
-                    statusEl.innerHTML = '<span>Mengompres foto ke WebP...</span>';
+                    statusEl.innerHTML = `<span>Mengompres ${limitedFiles.length} foto ke WebP...</span>`;
 
-                    const compressed = await compressImageToWebp(original);
-                    let activeFile = original;
+                    const dt = typeof DataTransfer !== 'undefined' ? new DataTransfer() : null;
+                    const previewsHtml = [];
 
-                    if (compressed && typeof DataTransfer !== 'undefined') {
-                        const dt = new DataTransfer();
-                        dt.items.add(compressed);
-                        input.files = dt.files;
-                        activeFile = compressed;
+                    for (const original of limitedFiles) {
+                        const compressed = await compressImageToWebp(original);
+                        const activeFile = compressed && dt ? compressed : original;
+                        if (dt) dt.items.add(activeFile);
+
+                        const previewUrl = URL.createObjectURL(activeFile);
+                        const infoText = compressed
+                            ? `WebP: ${formatBytes(original.size)} → <strong class="text-emerald-700">${formatBytes(activeFile.size)}</strong>`
+                            : `<strong>${formatBytes(activeFile.size)}</strong>`;
+
+                        previewsHtml.push(`
+                            <div class="flex items-center gap-3">
+                                <img src="${previewUrl}" alt="Preview" class="h-11 w-16 shrink-0 rounded-lg object-cover bg-white border border-slate-200" />
+                                <div class="min-w-0 leading-relaxed">
+                                    <p class="font-semibold text-emerald-700">✓ Siap upload (${infoText})</p>
+                                    <p class="truncate text-[10px] text-slate-400">${activeFile.name}</p>
+                                </div>
+                            </div>
+                        `);
                     }
 
-                    const previewUrl = URL.createObjectURL(activeFile);
-                    const infoText = compressed
-                        ? `Siap upload (WebP): ${formatBytes(original.size)} → <strong class="text-emerald-700">${formatBytes(activeFile.size)}</strong>`
-                        : `Siap upload: <strong>${formatBytes(activeFile.size)}</strong>`;
+                    if (dt) {
+                        input.files = dt.files;
+                    }
 
-                    statusEl.innerHTML = `
-                        <img src="${previewUrl}" alt="Preview" class="h-12 w-16 shrink-0 rounded-lg object-cover bg-white border border-slate-200" />
-                        <div class="min-w-0 leading-relaxed">
-                            <p class="font-semibold text-emerald-700">✓ ${infoText}</p>
-                            <p class="truncate text-[10px] text-slate-400">${activeFile.name}</p>
-                        </div>
-                    `;
+                    const trimNotice = wasTrimmed
+                        ? `<p class="text-[10px] font-semibold text-amber-700">Maksimal ${maxFiles} foto dipilih sekaligus (foto selebihnya diabaikan).</p>`
+                        : '';
+
+                    statusEl.innerHTML = trimNotice + previewsHtml.join('');
                 });
             });
 

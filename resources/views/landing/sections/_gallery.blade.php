@@ -38,21 +38,51 @@
                     </div>
 
                     <div class="grid grid-cols-1 items-center gap-4 p-4 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:p-10">
+                        @php
+                            $allPhotos = $gallery->semua_gambar_urls;
+                            $photoCount = count($allPhotos);
+                            $metaText = collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ');
+                        @endphp
                         {{-- Photo --}}
                         <div class="lg:col-span-7">
                             <button type="button"
                                 onclick="openGalleryModal(this)"
                                 data-src="{{ $gallery->gambar_url }}"
+                                data-images='@json($allPhotos)'
+                                data-index="0"
                                 data-title="{{ $gallery->judul }}"
-                                data-meta="{{ collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ') }}"
+                                data-meta="{{ $metaText }}"
                                 class="group relative block w-full overflow-hidden rounded-2xl bg-slate-100 text-left shadow-sm">
                                 <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}" loading="lazy" decoding="async"
                                     class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                @if ($photoCount > 1)
+                                    <span class="absolute top-3 left-3 rounded-full bg-slate-950/75 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
+                                        {{ $photoCount }} Foto
+                                    </span>
+                                @endif
                                 <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-md backdrop-blur-md transition group-hover:bg-blue-600 group-hover:text-white">
-                                    <span>Perbesar</span>
+                                    <span>{{ $photoCount > 1 ? 'Lihat ' . $photoCount . ' Foto' : 'Perbesar' }}</span>
                                     <span>↗</span>
                                 </span>
                             </button>
+
+                            @if ($photoCount > 1)
+                                <div class="mt-2.5 grid grid-cols-4 gap-2">
+                                    @foreach ($allPhotos as $photoIdx => $photoUrl)
+                                        <button type="button"
+                                            onclick="openGalleryModal(this)"
+                                            data-src="{{ $photoUrl }}"
+                                            data-images='@json($allPhotos)'
+                                            data-index="{{ $photoIdx }}"
+                                            data-title="{{ $gallery->judul }}"
+                                            data-meta="{{ $metaText }}"
+                                            class="group overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <img src="{{ $photoUrl }}" alt="{{ $gallery->judul }} {{ $photoIdx + 1 }}" loading="lazy" decoding="async"
+                                                class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105" />
+                                        </button>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
 
                         {{-- Details --}}
@@ -84,10 +114,12 @@
                                 <button type="button"
                                     onclick="openGalleryModal(this)"
                                     data-src="{{ $gallery->gambar_url }}"
+                                    data-images='@json($allPhotos)'
+                                    data-index="0"
                                     data-title="{{ $gallery->judul }}"
-                                    data-meta="{{ collect([$gallery->lokasi, $gallery->info_peserta, $gallery->catatan_teknis])->filter()->implode(' • ') }}"
+                                    data-meta="{{ $metaText }}"
                                     class="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-500">
-                                    <span>Lihat Detail Foto</span>
+                                    <span>{{ $photoCount > 1 ? 'Lihat Semua Foto (' . $photoCount . ')' : 'Lihat Detail Foto' }}</span>
                                     <span>↗</span>
                                 </button>
                                 <a href="#konsultasi" class="text-xs font-semibold text-slate-600 underline-offset-4 transition hover:text-blue-600 hover:underline">
