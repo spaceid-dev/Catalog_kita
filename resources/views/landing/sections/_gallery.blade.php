@@ -46,7 +46,7 @@
                                 data-title="{{ $gallery->judul }}"
                                 data-meta="{{ $gallery->lokasi }} • {{ $gallery->info_peserta }}{{ $gallery->catatan_teknis ? ' • ' . $gallery->catatan_teknis : '' }}"
                                 class="group relative block w-full overflow-hidden rounded-2xl bg-slate-100 text-left shadow-sm">
-                                <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}"
+                                <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}" loading="lazy" decoding="async"
                                     class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                                 <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-md backdrop-blur-md transition group-hover:bg-blue-600 group-hover:text-white">
                                     <span>Perbesar</span>

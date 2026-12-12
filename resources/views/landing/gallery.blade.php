@@ -82,7 +82,7 @@
                     data-meta="{{ $gallery->lokasi }} • {{ $gallery->info_peserta }}{{ $gallery->catatan_teknis ? ' • ' . $gallery->catatan_teknis : '' }}"
                     class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-blue-200 hover:shadow-lg">
                     <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                        <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}"
+                        <img src="{{ $gallery->gambar_url }}" alt="{{ $gallery->judul }}" loading="lazy" decoding="async"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         <span class="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-slate-900 shadow-sm backdrop-blur-md transition group-hover:bg-blue-600 group-hover:text-white">
                             Perbesar ↗

@@ -41,7 +41,7 @@
                 <article data-category="{{ $item->kategori }}"
                     class="catalog-item group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-[border-color,box-shadow] duration-300 hover:border-blue-200 hover:shadow-lg">
                     <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
-                        <img src="{{ $item->gambar_url }}" alt="{{ $item->judul }}"
+                        <img src="{{ $item->gambar_url }}" alt="{{ $item->judul }}" loading="lazy" decoding="async"
                             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <div class="flex flex-1 flex-col justify-between p-6">

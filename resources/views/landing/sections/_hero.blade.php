@@ -94,7 +94,7 @@
                 </div>
 
                 <div class="relative mt-5 overflow-hidden rounded-2xl bg-slate-900">
-                    <img src="{{ $bentoImageUrl }}" alt="Panggung Utama" class="h-52 w-full object-cover opacity-90 sm:h-60" />
+                    <img src="{{ $bentoImageUrl }}" alt="Panggung Utama" fetchpriority="high" decoding="async" class="h-52 w-full object-cover opacity-90 sm:h-60" />
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                     <div class="absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-xl border border-white/15 bg-white/95 px-3.5 py-2.5 backdrop-blur-md">
                         <div class="flex items-center gap-2.5">

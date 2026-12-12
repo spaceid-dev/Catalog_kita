@@ -21,7 +21,7 @@
                         @foreach ($partnersLeft as $partner)
                             <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
                                 @if ($partner->logo_url)
-                                    <img src="{{ $partner->logo_url }}" alt="{{ $partner->nama }}" class="h-6 w-auto object-contain grayscale transition hover:grayscale-0" />
+                                    <img src="{{ $partner->logo_url }}" alt="{{ $partner->nama }}" loading="lazy" decoding="async" class="h-6 w-auto object-contain grayscale transition hover:grayscale-0" />
                                 @else
                                     <x-partner-icon :name="$partner->ikon_svg" />
                                 @endif
@@ -40,7 +40,7 @@
                         @foreach ($partnersRight as $partner)
                             <div class="flex items-center gap-2.5 px-2 transition-colors hover:text-slate-900">
                                 @if ($partner->logo_url)
-                                    <img src="{{ $partner->logo_url }}" alt="{{ $partner->nama }}" class="h-6 w-auto object-contain grayscale transition hover:grayscale-0" />
+                                    <img src="{{ $partner->logo_url }}" alt="{{ $partner->nama }}" loading="lazy" decoding="async" class="h-6 w-auto object-contain grayscale transition hover:grayscale-0" />
                                 @else
                                     <x-partner-icon :name="$partner->ikon_svg" />
                                 @endif
